@@ -2,6 +2,8 @@
 
 Ứng dụng dòng lệnh dùng RAG để trả lời câu hỏi dựa trên hai PDF về đào tạo đại học. Mỗi câu trả lời có trích đoạn, tên PDF, điều, khoản và trang để người đọc kiểm chứng.
 
+Trợ lý Python Docs Việt–Anh chạy riêng qua [Docker Compose](#chạy-api-cục-bộ-bằng-docker-compose).
+
 Ví dụ, với câu hỏi **“Sinh viên đăng ký lớp môn học căn cứ vào đâu?”**, trợ lý tìm được hai căn cứ: danh sách môn học được mở và điều kiện đăng ký của từng môn. Có thể đối chiếu cả hai ngay tại Điều 8, khoản 2, trang 9 của [Quy chế đào tạo Trường Đại học Thái Bình Dương](labs/2026-12-03/embeddings/pdf/quy-che-tbd.pdf).
 
 ## Chạy câu hỏi đầu tiên
@@ -36,6 +38,58 @@ Lệnh hỏi dùng [corpus có sẵn](labs/2026-12-03/embeddings/corpus.npz). Đ
 ```
 
 ## Tra cứu Python Docs bằng E5 và FAISS
+
+### Chạy API cục bộ bằng Docker Compose
+
+Từ thư mục gốc của repo, khởi động Docker rồi chạy các lệnh PowerShell sau. Lần đầu với volume trống cần mạng để tải các image, mô hình Ollama, E5 và snapshot tiếng Anh của tám module Python 3.14.
+
+```powershell
+docker compose up -d --build
+docker compose logs -f ollama-init sync api
+```
+
+Thoát chế độ theo dõi log bằng Ctrl+C. `ollama-init` hoàn tất với mã 0 sau khi tải mô hình. `sync` tải và xác minh chỉ mục đầu tiên trong nền. Khi cả mô hình và chỉ mục đã sẵn sàng, `GET /health` trả HTTP 200. Chỉ API có cổng trên máy chủ, mặc định là `127.0.0.1:8000`.
+
+```powershell
+$base = 'http://127.0.0.1:8000'
+Invoke-RestMethod "$base/health"
+$dev = Get-Content -Encoding utf8 evaluation/dev.jsonl | ForEach-Object { $_ | ConvertFrom-Json }
+foreach ($case in ($dev | Where-Object { $_.id -in 'dev-001','dev-002' })) {
+    $json = @{ question = $case.question; language = $case.language } | ConvertTo-Json -Compress
+    $body = [System.Text.Encoding]::UTF8.GetBytes($json)
+    $response = Invoke-WebRequest "$base/ask" -UseBasicParsing -DisableKeepAlive -Method Post -ContentType 'application/json; charset=utf-8' -Body $body -TimeoutSec 190
+    [Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray()) | ConvertFrom-Json |
+        ConvertTo-Json -Depth 10
+}
+```
+
+API dùng cùng luồng trả lời với CLI, cấu hình dense top 3. Có thể bỏ `language` để tự chọn giữa `vi` và `en`. Ba trạng thái ở mục [Hỏi đáp Python Docs](#hỏi-đáp-python-docs) đều trả HTTP 200 và có thêm `index_id`. Một lượt hỏi giữ cùng index từ truy xuất đến lúc trả trích dẫn. HTTP 422 báo đầu vào sai, 503 báo index hoặc Ollama chưa sẵn sàng, 504 báo hết thời gian, và 502 báo lỗi trích dẫn hoặc phản hồi Ollama sai cấu trúc. Lỗi có trường `error` và `detail`. Health trả `ready`, `model`, `retriever` và `index_id`.
+
+Đặt biến môi trường `RAG_API_PORT` nếu cần cổng khác, `OLLAMA_MODEL` để chọn mô hình theo tên đầy đủ gồm tag, `RAG_MAX_QUESTION_LENGTH` để đổi giới hạn 2.000 ký tự hoặc `RAG_REQUEST_TIMEOUT` để đổi ngân sách 180 giây. Trong Compose, API gọi `http://ollama:11434` qua mạng nội bộ.
+
+### Dùng lại chỉ mục và đồng bộ tài liệu
+
+Các volume lưu mô hình Ollama, cache E5, snapshot và index. `docker compose restart api ollama sync` hoặc `docker compose down` rồi `docker compose up -d` đều dùng lại các volume. Kiểm tra `/health` và chạy lại hai câu dev ở trên sau khi khởi động lại.
+
+Để nhập một bản dựng có sẵn vào project Compose mới, dựng service `sync` và nhập trước khi chạy tiến trình định kỳ. Ví dụ dùng cặp index và manifest của tuần 1. API tải mô hình E5 khi lần đầu nạp index nếu volume cache còn trống.
+
+```powershell
+docker compose build sync
+$seed = (Resolve-Path 'data/python-docs').Path
+docker compose run --rm --no-deps --volume "${seed}:/seed:ro" sync rag-project sync --seed-index /seed/indexes/week1-audit --seed-manifest /seed/snapshots/3.14.10-20261203T160505294906Z/manifest.json
+docker compose up -d --build
+```
+
+Đồng bộ tay và đọc nhật ký của tiến trình định kỳ.
+
+```powershell
+docker compose run --rm --no-deps sync rag-project sync
+docker compose logs --tail 100 sync api ollama-init
+```
+
+`sync` in `status`, `index_id` và `new_embeddings`. Lần kiểm tra tài liệu không đổi ghi `unchanged` và `new_embeddings: 0`. Tiến trình định kỳ kiểm tra sau mỗi 7 ngày kể từ lần kiểm tra thành công và chạy bù một lần nếu đã quá hạn. Nếu một lượt khác giữ khóa, lệnh tay báo `busy`. Lỗi đồng bộ giữ phiên bản đang phục vụ. API tự nhận bản đã công bố ở lượt tiếp theo. Xem [báo cáo tuần 3](docs/python-docs-week-3.md) để tái lập nghiệm thu.
+
+### Dựng và tìm kiếm bằng CLI
 
 Chạy các lệnh PowerShell sau từ thư mục gốc. Cài gói vào môi trường Python 3.11 trở lên, rồi tải snapshot HTML tiếng Anh của Python 3.14. Lệnh tải in đường dẫn manifest và kiểm tra đủ tám module trước khi lưu.
 
