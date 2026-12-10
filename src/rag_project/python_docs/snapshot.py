@@ -13,8 +13,13 @@ from zipfile import ZipFile
 
 
 DOWNLOAD = "https://docs.python.org/3.14/download.html"
+RELEASE_ARCHIVE = "https://www.python.org/ftp/python/doc/{version}/python-{version}-docs-html.zip"
 MODULES = ("pathlib", "os", "shutil", "tempfile", "glob", "io", "csv", "json")
 VERSION = r"(3\.14\.\d+(?:(?:a|b|rc)\d+)?)"
+
+
+class SnapshotVersionMismatch(ValueError):
+    """A ZIP page disagrees with the version on the download page."""
 
 
 class Page(HTMLParser):
@@ -69,11 +74,17 @@ def validate(archive, expected_version):
             path = matches[0]
             page = Page(bundle.read(path))
             version = page.version()
-            if (version != expected_version or f"module-{module}" not in page.module_ids
-                    or not page.title.startswith(f"{module} — ")):
+            if f"module-{module}" not in page.module_ids or not page.title.startswith(f"{module} — "):
                 raise ValueError(f"Unexpected page for {module}: {page.title!r}")
+            if version != expected_version:
+                raise SnapshotVersionMismatch(f"Expected Python {expected_version}, found {version} in {module}")
             pages[module] = path
     return version, pages
+
+
+def download_archive(url, archive):
+    with urlopen(url, timeout=120) as response, archive.open("wb") as output:
+        shutil.copyfileobj(response, output)
 
 
 def collect(snapshots):
@@ -84,6 +95,7 @@ def collect(snapshots):
         r"https://docs\.python\.org/3\.14/archives/python-3\.14(?:\.\d+)?-docs-html\.zip", url)]
     if len(packages) != 1:
         raise ValueError(f"Expected one official HTML ZIP, found {packages}")
+    version, source = listing.version(), packages[0]
 
     snapshots.mkdir(parents=True, exist_ok=True)
     # Let published files inherit the source directory's Windows permissions.
@@ -91,9 +103,14 @@ def collect(snapshots):
     temp.mkdir()
     try:
         archive = temp / "source.zip"
-        with urlopen(packages[0], timeout=120) as response, archive.open("wb") as output:
-            shutil.copyfileobj(response, output)
-        return publish(temp, listing.version(), packages[0], datetime.now(timezone.utc))
+        download_archive(source, archive)
+        try:
+            return publish(temp, version, source, datetime.now(timezone.utc))
+        except SnapshotVersionMismatch:
+            # The download page and the rolling ZIP can update at different times.
+            source = RELEASE_ARCHIVE.format(version=version)
+            download_archive(source, archive)
+            return publish(temp, version, source, datetime.now(timezone.utc))
     finally:
         if temp.exists():
             shutil.rmtree(temp)

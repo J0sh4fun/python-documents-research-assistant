@@ -1,6 +1,7 @@
 """Command-line entry point for the Python Docs corpus."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -22,6 +23,12 @@ def main():
     parser = argparse.ArgumentParser(prog="rag-project")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("snapshot", help="Download and validate the Python Docs snapshot")
+    sync = commands.add_parser("sync", help="Publish a verified Python Docs index")
+    sync.add_argument("--state-dir", type=Path,
+                      default=Path(os.environ.get("RAG_STATE_DIR", "data/python-docs")))
+    sync.add_argument("--watch", action="store_true", help="Run the periodic update process")
+    sync.add_argument("--seed-index", type=Path, help="Import a previously built index")
+    sync.add_argument("--seed-manifest", type=Path, help="Manifest for the index being imported")
     extract_parser = commands.add_parser("extract", help="Extract anchored records from a saved snapshot")
     extract_parser.add_argument("manifest", type=Path)
     extract_parser.add_argument("--output", type=Path, help="Default: items.jsonl beside the manifest")
@@ -46,11 +53,33 @@ def main():
                              help="Use E5/FAISS alone or fuse E5 with BM25")
         command.add_argument("--show-ranks", action="store_true", help="Print branch rankings to stderr")
         command.add_argument("--rerank", action="store_true", help="Apply definition-based reranking to dense retrieval")
-    for command in (build, search, ask):
+    for command in (build, search, ask, sync):
         command.add_argument("--offline", action="store_true", help="Use only locally cached model files")
     args = parser.parse_args()
     if args.command == "snapshot":
         print(collect(Path("data/python-docs/snapshots")).resolve())
+    elif args.command == "sync":
+        if (args.seed_index is None) != (args.seed_manifest is None):
+            sync.error("--seed-index and --seed-manifest must be supplied together")
+        if args.watch and args.seed_index is not None:
+            sync.error("Seed import is only available for manual sync")
+        if args.offline:
+            os.environ["HF_HUB_OFFLINE"] = "1"
+        from .python_docs.sync import run_scheduler, sync_once
+
+        if args.watch:
+            import logging
+
+            logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+            run_scheduler(args.state_dir)
+        else:
+            try:
+                result = sync_once(args.state_dir, seed_index=args.seed_index,
+                                   seed_manifest=args.seed_manifest)
+            except Exception as exc:
+                print(json.dumps({"error": "sync_failed", "detail": str(exc)}), file=sys.stderr)
+                raise SystemExit(1) from exc
+            print(json.dumps(result))
     elif args.command == "extract":
         from .python_docs.extract import extract
 
@@ -69,7 +98,6 @@ def main():
         print(args.output.resolve())
     else:
         if args.offline:
-            import os
             os.environ["HF_HUB_OFFLINE"] = "1"
         from .retrieval import build_index
 

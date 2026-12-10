@@ -2,7 +2,7 @@
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 from math import log1p
 import re
@@ -125,7 +125,45 @@ def load_index(directory):
     return meta, rows, index
 
 
-def build_index(manifest, output):
+def index_vectors(index):
+    if not isinstance(index, faiss.IndexFlat):
+        raise ValueError("Expected a flat FAISS index")
+    vectors = index.reconstruct_n(0, index.ntotal)
+    if not np.allclose(np.linalg.norm(vectors, axis=1), 1):
+        raise ValueError("Expected normalized FAISS vectors")
+    return vectors
+
+
+def embedding_key(row):
+    text = row["embedding_text"]
+    fingerprint = sha256(text.encode("utf-8")).hexdigest()
+    if fingerprint != row["sha256"]:
+        raise ValueError(f"Embedding input hash differs for passage {row['id']}")
+    return fingerprint, text
+
+
+def passage_vectors(rows, reuse_from):
+    if reuse_from is None:
+        texts = [row["embedding_text"] for row in rows]
+        model = SentenceTransformer(MODEL, revision=REVISION)
+        return encode(model, texts), len(texts)
+
+    meta, previous_rows, previous_index = reuse_from
+    if (meta.get("model"), meta.get("revision")) != (MODEL, REVISION):
+        return passage_vectors(rows, None)
+    keys = [embedding_key(row) for row in rows]
+    cached = dict(zip(map(embedding_key, previous_rows), index_vectors(previous_index)))
+    missing = list(dict.fromkeys(key for key in keys if key not in cached))
+    if missing:
+        model = SentenceTransformer(MODEL, revision=REVISION)
+        new_vectors = encode(model, [text for _, text in missing])
+        if new_vectors.shape[1] != previous_index.d:
+            raise ValueError("New embedding dimension differs from the reusable index")
+        cached.update(zip(missing, new_vectors))
+    return np.stack([cached[key] for key in keys]), len(missing)
+
+
+def build_index(manifest, output, *, reuse_from=None):
     if output.exists():
         raise FileExistsError(f"Choose a new build directory: {output}")
     source = json.loads(manifest.read_text(encoding="utf-8"))
@@ -137,8 +175,7 @@ def build_index(manifest, output):
         extract(manifest, items)
         chunk_file(items, chunks)
         rows = read_rows(chunks)
-        model = SentenceTransformer(MODEL, revision=REVISION)
-        vectors = encode(model, [row["embedding_text"] for row in rows])
+        vectors, new_embeddings = passage_vectors(rows, reuse_from)
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         binary = staging / "index.faiss"
@@ -150,7 +187,7 @@ def build_index(manifest, output):
         (staging / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         load_index(staging)
         staging.rename(output)
-        return meta
+        return {**meta, "new_embeddings": new_embeddings} if reuse_from is not None else meta
     finally:
         if staging.exists():
             shutil.rmtree(staging)

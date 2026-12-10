@@ -1,5 +1,6 @@
 # Local Python environment and bytecode
 /.venv/
+/.pytest_cache/
 __pycache__/
 *.pyc
 

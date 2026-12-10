@@ -1,4 +1,5 @@
 """Generate bilingual answers from retrieved English Python Docs passages."""
+from contextvars import ContextVar
 from http.client import HTTPException
 import json
 import os
@@ -19,6 +20,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 OLLAMA_OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 768}
 OLLAMA_TIMEOUT = float(os.environ.get("OLLAMA_TIMEOUT", "180"))
+_ollama_transport = ContextVar("_ollama_transport", default=None)
 STEP_TOKEN_LIMITS = {"plan": 256, "draft": 448, "verify": 192, "rewrite": 160}
 COMPOUND_REQUEST = re.compile(
     r"\b(?:compare|versus|respectively|so sánh|khác nhau|"
@@ -162,6 +164,9 @@ def split_evidence(text):
 
 
 def ollama_request(path, payload=None):
+    transport = _ollama_transport.get()
+    if transport is not None:
+        return transport(path, payload)
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     request = Request(OLLAMA_URL + path, data=data, headers={"Content-Type": "application/json"})
     try:
