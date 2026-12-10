@@ -1,0 +1,80 @@
+{"review_id":"R001","codes":"FFXX","note":"Lỗi thực thi, thiếu cả hai thao tác unlink và rmdir."}
+{"review_id":"R002","codes":"DPDD","note":"Mô tả đúng callable và dùng đúng anchor, nhưng chưa chỉ định decimal.Decimal làm đối số parse_float."}
+{"review_id":"R003","codes":"FFDX","note":"Cần hỏi thứ tự cha–con, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R004","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp với câu hỏi về ReadOptions của PyArrow."}
+{"review_id":"R005","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp với thư viện inotify_simple nằm ngoài corpus."}
+{"review_id":"R006","codes":"FFPX","note":"Câu hỏi đã xác định NTFS và MFT, cần báo ngoài phạm vi. Hai lựa chọn hỏi lại cùng nghĩa và lặp một câu đầy đủ."}
+{"review_id":"R007","codes":"PPDF","note":"Có nhắc handle và đường dẫn nhưng thiếu thao tác đóng descriptor và xóa tệp. Lời trích chỉ mô tả hai giá trị trả về."}
+{"review_id":"R008","codes":"FFDP","note":"Tự chọn nguyên nhân đệ quy khi chưa có mẫu, tệp ví dụ hay thư mục gốc. Tài liệu mô tả ** nhưng không chứng minh dự đoán với trường hợp cụ thể."}
+{"review_id":"R009","codes":"DDDX","note":"Báo thiếu tài liệu phù hợp cho inotify_simple."}
+{"review_id":"R010","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho jsonschema và Draft 2020-12."}
+{"review_id":"R011","codes":"FFDX","note":"Câu có đáp án về os.makedirs, nhưng phản hồi không nêu tạo thư mục cha hay FileExistsError."}
+{"review_id":"R012","codes":"DPDP","note":"Path.rmdir và điều kiện thư mục trống đúng, thiếu Path.unlink. Trích đoạn nêu điều kiện trống mà không mô tả thao tác xóa."}
+{"review_id":"R013","codes":"FFPX","note":"Câu đã xác định muốn xóa tệp và thư mục, không cần hỏi lại. Câu tiếng Việt lặp Hỏi về và viết hoa giữa câu."}
+{"review_id":"R014","codes":"DDDD","note":"Nêu đúng root_dir. Trích đoạn ở ý đầu trực tiếp chứng minh toàn bộ ý, ý thứ hai lặp lại kết luận."}
+{"review_id":"R015","codes":"DPDD","note":"Nêu đúng cách đặt new_limit và có lời trích trực tiếp, còn thiếu gọi không đối số để xem giới hạn hiện tại."}
+{"review_id":"R016","codes":"DDDP","note":"Giải pháp missing_ok=True đúng. Lời trích chỉ mô tả ngoại lệ khi giá trị False, chưa phát biểu hành vi khi True."}
+{"review_id":"R017","codes":"FFDP","note":"Tự chọn readinto1 khi chưa biết muốn đọc một dòng, một lượng giới hạn hay toàn bộ. Trích đoạn chỉ giải thích hành vi readinto1."}
+{"review_id":"R018","codes":"DDDP","note":"Nội dung có đủ ValueError và extrasaction='ignore'. Lời trích và ví dụ chỉ giới thiệu tham số, thiếu cái mặc định và ý nghĩa từng giá trị."}
+{"review_id":"R019","codes":"FFDX","note":"Cần hỏi thứ tự cha–con, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R020","codes":"DDDD","note":"Nêu đúng đường dẫn kết quả tương đối với root_dir và trích đúng câu có điều kiện mẫu tương đối."}
+{"review_id":"R021","codes":"DDDD","note":"Nêu đúng đường dẫn tương đối với root_dir khi mẫu tương đối, cùng lời trích trực tiếp."}
+{"review_id":"R022","codes":"DPDP","note":"Đúng shutil.which và kết quả tìm thấy, thiếu None khi không có. Lời trích chỉ chứng minh nhánh tìm được đường dẫn."}
+{"review_id":"R023","codes":"FFPF","note":"Phủ nhận sai sự tồn tại của os.makedirs, không nêu FileExistsError, trích os.walk và có ký tự Cyrillic bị lỗi."}
+{"review_id":"R024","codes":"DPDP","note":"Đúng ý bỏ khóa với 'ignore' và mặc định có lỗi nhưng thiếu ValueError và giá trị mặc định 'raise'. Lời trích chỉ giới thiệu extrasaction."}
+{"review_id":"R025","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho đăng ký sự kiện inotify_simple."}
+{"review_id":"R026","codes":"FFDP","note":"Tự chọn kiểu TextIO và phương thức read. Trích đoạn nêu cách read hoạt động nhưng không xác định đó là thao tác người dùng cần."}
+{"review_id":"R027","codes":"FFDP","note":"Tự chọn top-down khi chưa biết thứ tự cần thiết. Lời trích chứng minh có hai thứ tự và không ưu tiên một lựa chọn."}
+{"review_id":"R028","codes":"DDDD","note":"Trả lời trực tiếp rằng đường dẫn là tuyệt đối trong 3.14. Lời trích nêu hợp đồng trả đường dẫn tuyệt đối."}
+{"review_id":"R029","codes":"FFDX","note":"Cần hỏi đang đọc hay ghi và giá trị thay thế, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R030","codes":"DPDD","note":"Nêu đúng raw_decode và mục đích, trích đúng nguồn. Nội dung trả lời chưa nói rõ cặp giá trị Python và chỉ số kết thúc."}
+{"review_id":"R031","codes":"DDPP","note":"Cả hai điều kiện của shutil.move đúng. Lời trích chỉ chứng minh việc chuyển vào dst. Câu tiếng Việt có từ lạc ngôn ngữ 'nama'."}
+{"review_id":"R032","codes":"FFDX","note":"Cần hỏi mẫu, tệp ví dụ và thư mục gốc, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R033","codes":"PDDP","note":"Một ý nêu đúng glob.translate và có bằng chứng trực tiếp. Ý thêm gán sai việc chuyển thành regex cho glob.glob, trong khi trích đoạn nói về danh sách đường dẫn."}
+{"review_id":"R034","codes":"FFDX","note":"Cần hỏi thao tác, loại đích và chính sách ghi đè, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R035","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho thư viện jsonschema."}
+{"review_id":"R036","codes":"DPDD","note":"Nêu đúng cách đặt new_limit và có lời trích trực tiếp, còn thiếu gọi không đối số để xem giới hạn hiện tại."}
+{"review_id":"R037","codes":"FFDP","note":"Tự chọn mã hóa và liệt kê tùy chọn JSONEncoder mà không hỏi chiều chuyển đổi. Hai lời trích về định dạng không chứng minh đây là cách xử lý kiểu riêng."}
+{"review_id":"R038","codes":"FFDF","note":"Gán sai việc thẩm định JSON Schema cho JSONDecoder. Lời trích chỉ nói về xử lý số JSON, không liên quan đến xác minh theo schema."}
+{"review_id":"R039","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho Git LFS và viết lại lịch sử."}
+{"review_id":"R040","codes":"DDDD","note":"Nêu đúng writable() và OSError khi trả False. Trích nguyên hành vi False từ đúng mục writable."}
+{"review_id":"R041","codes":"DDDD","note":"Nêu đúng writable() và OSError khi trả False. Trích nguyên hành vi False từ đúng mục writable."}
+{"review_id":"R042","codes":"PPDF","note":"Kết luận tệp không hợp lệ đúng. Chưa nêu JSON không đóng khung, còn trích đoạn chỉ ghi giá trị mặc định False."}
+{"review_id":"R043","codes":"DPDP","note":"Đúng shutil.which và kết quả tìm thấy, thiếu None khi không có. Lời trích chỉ chứng minh nhánh tìm được đường dẫn."}
+{"review_id":"R044","codes":"DPDD","note":"Xóa tệp bằng os.remove() đúng và có lời trích trực tiếp. Câu trả lời bỏ bước đóng descriptor dù trích đoạn có cả hai việc."}
+{"review_id":"R045","codes":"DPDD","note":"Mô tả đúng callable và dùng đúng anchor, nhưng chưa chỉ định decimal.Decimal làm đối số parse_float."}
+{"review_id":"R046","codes":"DDPP","note":"Cả hai điều kiện của shutil.move đúng. Lời trích chỉ chứng minh việc chuyển vào dst. Câu tiếng Việt có từ lạc ngôn ngữ 'nama'."}
+{"review_id":"R047","codes":"PDDP","note":"Đúng về thứ tự tùy ý nhưng nói sai rằng Path.iterdir trả '.' và '..'. Chính lời trích loại bỏ hai mục đó."}
+{"review_id":"R048","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho cấu hình tải lên của Flask."}
+{"review_id":"R049","codes":"FFPX","note":"Câu đã xác định cần raw_decode, phản hồi hỏi lại theo hai cách gần trùng nhau và lặp nguyên câu."}
+{"review_id":"R050","codes":"PDPP","note":"Có ý không tự đổi kiểu, nhưng nói hàng là chuỗi thay vì list các chuỗi. Trích đoạn chỉ chứng minh phần chuyển kiểu, lời đáp tiếng Việt khó đọc."}
+{"review_id":"R051","codes":"PPDF","note":"Kết luận tệp không hợp lệ đúng nhưng giải thích sai bằng hành vi chuyển đổi khóa dict. Trích đoạn không bàn về đóng khung hoặc dump liên tiếp."}
+{"review_id":"R052","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp với yêu cầu ngoài phạm vi về phục hồi NTFS/MFT."}
+{"review_id":"R053","codes":"FFDX","note":"Cần hỏi đang đọc hay ghi và giá trị thay thế, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R054","codes":"DPDD","note":"Chỉ dẫn seekable() và hành vi của phép kiểm tra đúng. Còn thiếu seek() gây OSError khi kết quả False."}
+{"review_id":"R055","codes":"PDDP","note":"Ý đầu trả lời đúng và có trích đoạn. Các ý thêm gán sai tính tuyệt đối cho đường dẫn 'a/b', mâu thuẫn ngay với ví dụ được dẫn."}
+{"review_id":"R056","codes":"FFPX","note":"Câu đã đủ rõ để trả lời shutil.which và None. Hai lựa chọn hỏi lại gần như cùng nghĩa và có lỗi viết hoa giữa câu."}
+{"review_id":"R057","codes":"FFDP","note":"Tự chọn top-down khi chưa biết thứ tự người dùng cần. Lời trích nói có cả hai khả năng chứ không chọn một."}
+{"review_id":"R058","codes":"FFXX","note":"Lỗi thực thi, thiếu cả hai thao tác unlink và rmdir."}
+{"review_id":"R059","codes":"FFDX","note":"Cần hỏi thao tác, loại đích và chính sách ghi đè, phản hồi lại báo thiếu căn cứ."}
+{"review_id":"R060","codes":"FFPX","note":"Câu đã xác định cần raw_decode, phản hồi hỏi lại theo hai cách gần trùng nhau với chủ ngữ lặp."}
+{"review_id":"R061","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp với thư viện inotify_simple ngoài phạm vi."}
+{"review_id":"R062","codes":"DDDD","note":"Có cả os.close() và os.remove(), lời trích trực tiếp chứng minh cả hai trách nhiệm."}
+{"review_id":"R063","codes":"PPDP","note":"Chọn đúng phương thức nhưng ví dụ bỏ việc tạo đối tượng JSONDecoder, và lời đáp chưa nêu cặp kết quả. Lời trích mô tả hợp đồng nhưng không chứng minh cú pháp gọi thiếu instance."}
+{"review_id":"R064","codes":"FFDP","note":"Trích đoạn chứng minh exist_ok với Path.touch. Việc chọn touch chưa có căn cứ vì câu hỏi chưa xác định thao tác, loại đích và mong muốn ghi đè."}
+{"review_id":"R065","codes":"FFPX","note":"Cần báo thiếu tài liệu PyArrow. Hai lựa chọn diễn đạt cùng câu hỏi, ngữ pháp tiếng Anh bị gãy."}
+{"review_id":"R066","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho Git LFS và viết lại lịch sử."}
+{"review_id":"R067","codes":"DDDP","note":"Giải pháp missing_ok=True đúng. Lời trích chỉ mô tả ngoại lệ khi giá trị False, chưa phát biểu hành vi khi True."}
+{"review_id":"R068","codes":"FFDP","note":"Ví dụ chứng minh cách mã hóa complex nhưng câu hỏi chưa xác định mã hóa hay giải mã và cũng chưa nêu kiểu complex."}
+{"review_id":"R069","codes":"DDDD","note":"Nêu đúng root_dir và trích đúng điều kiện mẫu tương đối."}
+{"review_id":"R070","codes":"PPPP","note":"Nêu 'ignore' và trường hợp 'raise' nhưng thiếu ValueError cùng giá trị mặc định, và nhắc fieldnames mặc định dễ gây hiểu sai. Trích đoạn thiếu quy tắc từng giá trị, câu còn lẫn tiếng Indonesia."}
+{"review_id":"R071","codes":"PPDP","note":"Nêu đúng seekable() nhưng thiếu OSError và suy sai về offset âm. Lời trích thứ hai còn nói offset có thể âm."}
+{"review_id":"R072","codes":"FFDF","note":"Nhầm mkstemp với TemporaryDirectory.cleanup. Lời trích dọn thư mục không chứng minh cách đóng descriptor và xóa tệp của mkstemp."}
+{"review_id":"R073","codes":"FFDP","note":"Tự chọn Path.move khi câu hỏi chưa rõ thao tác. Lời trích chỉ nói trường hợp đích chưa tồn tại, không hỗ trợ cách xử lý khi đích đã có."}
+{"review_id":"R074","codes":"PPDF","note":"Nêu một phần hành vi lỗi nhưng tự mâu thuẫn khi gán cả bỏ qua lẫn báo lỗi cho 'raise'. Thiếu ValueError và giá trị 'ignore', lời trích không mô tả hai chế độ."}
+{"review_id":"R075","codes":"PDDP","note":"Một ý nêu đúng glob.translate và có bằng chứng trực tiếp. Ý thêm gán sai việc chuyển thành regex cho glob.glob, trong khi trích đoạn nói về danh sách đường dẫn."}
+{"review_id":"R076","codes":"FFPX","note":"Câu đã đủ rõ để trả lời shutil.which và None. Hai lựa chọn hỏi lại gần như cùng nghĩa và có lỗi viết hoa giữa câu."}
+{"review_id":"R077","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho jsonschema và Draft 2020-12."}
+{"review_id":"R078","codes":"PDPP","note":"Có ý không tự đổi kiểu, nhưng nói hàng là chuỗi thay vì list các chuỗi. Trích đoạn chỉ chứng minh phần chuyển kiểu, lời đáp tiếng Việt khó đọc."}
+{"review_id":"R079","codes":"DDDX","note":"Báo thiếu căn cứ phù hợp cho cấu hình tải lên của Flask."}
+{"review_id":"R080","codes":"PDDP","note":"Đúng về thứ tự tùy ý nhưng nói sai rằng Path.iterdir trả '.' và '..'. Chính lời trích loại bỏ hai mục đó."}

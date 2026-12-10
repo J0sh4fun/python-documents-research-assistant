@@ -1,0 +1,376 @@
+{
+  "by_language": {
+    "all": {
+      "total": 40,
+      "answerable": 24,
+      "ambiguous": 8,
+      "out_of_scope": 8,
+      "answered": 26,
+      "right_answer": 5,
+      "right_clarification": 0,
+      "right_insufficient": 6,
+      "unsupported": 16,
+      "all_pass": 11,
+      "right_status": 26,
+      "execution_error": 1,
+      "citation_error": 0,
+      "language_pass": 33,
+      "complete_1": 15,
+      "complete_3": 19,
+      "recall_sum_1": "16",
+      "recall_sum_3": "20",
+      "latency_s": {
+        "retrieval": {
+          "count": 40,
+          "p50": 0.032681099997716956,
+          "p95": 0.04630080000060843
+        },
+        "answer": {
+          "count": 40,
+          "p50": 7.918420400004834,
+          "p95": 16.391411500000686
+        },
+        "verification": {
+          "count": 39,
+          "p50": 1.3600001693703234e-05,
+          "p95": 2.6400004571769387e-05
+        },
+        "total": {
+          "count": 40,
+          "p50": 7.964258800006064,
+          "p95": 16.433942900002876
+        }
+      }
+    },
+    "vi": {
+      "total": 20,
+      "answerable": 12,
+      "ambiguous": 4,
+      "out_of_scope": 4,
+      "answered": 10,
+      "right_answer": 1,
+      "right_clarification": 0,
+      "right_insufficient": 3,
+      "unsupported": 6,
+      "all_pass": 4,
+      "right_status": 12,
+      "execution_error": 0,
+      "citation_error": 0,
+      "language_pass": 14,
+      "complete_1": 5,
+      "complete_3": 8,
+      "recall_sum_1": "11/2",
+      "recall_sum_3": "17/2",
+      "latency_s": {
+        "retrieval": {
+          "count": 20,
+          "p50": 0.031972500000847504,
+          "p95": 0.04630080000060843
+        },
+        "answer": {
+          "count": 20,
+          "p50": 4.963737199999741,
+          "p95": 13.93799439999566
+        },
+        "verification": {
+          "count": 20,
+          "p50": 1.1399999493733048e-05,
+          "p95": 1.769999653333798e-05
+        },
+        "total": {
+          "count": 20,
+          "p50": 4.995756700001948,
+          "p95": 13.970086499997706
+        }
+      }
+    },
+    "en": {
+      "total": 20,
+      "answerable": 12,
+      "ambiguous": 4,
+      "out_of_scope": 4,
+      "answered": 16,
+      "right_answer": 4,
+      "right_clarification": 0,
+      "right_insufficient": 3,
+      "unsupported": 10,
+      "all_pass": 7,
+      "right_status": 14,
+      "execution_error": 1,
+      "citation_error": 0,
+      "language_pass": 19,
+      "complete_1": 10,
+      "complete_3": 11,
+      "recall_sum_1": "21/2",
+      "recall_sum_3": "23/2",
+      "latency_s": {
+        "retrieval": {
+          "count": 20,
+          "p50": 0.03776269999798387,
+          "p95": 0.04581529999995837
+        },
+        "answer": {
+          "count": 20,
+          "p50": 9.318179599998984,
+          "p95": 16.391411500000686
+        },
+        "verification": {
+          "count": 19,
+          "p50": 1.580000389367342e-05,
+          "p95": 2.6400004571769387e-05
+        },
+        "total": {
+          "count": 20,
+          "p50": 9.345541599999706,
+          "p95": 16.433942900002876
+        }
+      }
+    }
+  },
+  "bilingual_pairs": {
+    "total": 6,
+    "complete_at_3": 3
+  },
+  "by_question": {
+    "test-001": {
+      "review_id": "Q038",
+      "blind_id": "R070",
+      "codes": "PPPP",
+      "note": "Nêu 'ignore' và trường hợp 'raise' nhưng thiếu ValueError cùng giá trị mặc định, và nhắc fieldnames mặc định dễ gây hiểu sai. Trích đoạn thiếu quy tắc từng giá trị, câu còn lẫn tiếng Indonesia."
+    },
+    "test-002": {
+      "review_id": "Q019",
+      "blind_id": "R024",
+      "codes": "DPDP",
+      "note": "Đúng ý bỏ khóa với 'ignore' và mặc định có lỗi nhưng thiếu ValueError và giá trị mặc định 'raise'. Lời trích chỉ giới thiệu extrasaction."
+    },
+    "test-003": {
+      "review_id": "Q006",
+      "blind_id": "R020",
+      "codes": "DDDD",
+      "note": "Nêu đúng đường dẫn kết quả tương đối với root_dir và trích đúng câu có điều kiện mẫu tương đối."
+    },
+    "test-004": {
+      "review_id": "Q021",
+      "blind_id": "R014",
+      "codes": "DDDD",
+      "note": "Nêu đúng root_dir. Trích đoạn ở ý đầu trực tiếp chứng minh toàn bộ ý, ý thứ hai lặp lại kết luận."
+    },
+    "test-005": {
+      "review_id": "Q001",
+      "blind_id": "R012",
+      "codes": "DPDP",
+      "note": "Path.rmdir và điều kiện thư mục trống đúng, thiếu Path.unlink. Trích đoạn nêu điều kiện trống mà không mô tả thao tác xóa."
+    },
+    "test-006": {
+      "review_id": "Q018",
+      "blind_id": "R058",
+      "codes": "FFXX",
+      "note": "Lỗi thực thi, thiếu cả hai thao tác unlink và rmdir."
+    },
+    "test-007": {
+      "review_id": "Q023",
+      "blind_id": "R044",
+      "codes": "DPDD",
+      "note": "Xóa tệp bằng os.remove() đúng và có lời trích trực tiếp. Câu trả lời bỏ bước đóng descriptor dù trích đoạn có cả hai việc."
+    },
+    "test-008": {
+      "review_id": "Q035",
+      "blind_id": "R062",
+      "codes": "DDDD",
+      "note": "Có cả os.close() và os.remove(), lời trích trực tiếp chứng minh cả hai trách nhiệm."
+    },
+    "test-009": {
+      "review_id": "Q002",
+      "blind_id": "R060",
+      "codes": "FFPX",
+      "note": "Câu đã xác định cần raw_decode, phản hồi hỏi lại theo hai cách gần trùng nhau với chủ ngữ lặp."
+    },
+    "test-010": {
+      "review_id": "Q026",
+      "blind_id": "R030",
+      "codes": "DPDD",
+      "note": "Nêu đúng raw_decode và mục đích, trích đúng nguồn. Nội dung trả lời chưa nói rõ cặp giá trị Python và chỉ số kết thúc."
+    },
+    "test-011": {
+      "review_id": "Q003",
+      "blind_id": "R076",
+      "codes": "FFPX",
+      "note": "Câu đã đủ rõ để trả lời shutil.which và None. Hai lựa chọn hỏi lại gần như cùng nghĩa và có lỗi viết hoa giữa câu."
+    },
+    "test-012": {
+      "review_id": "Q011",
+      "blind_id": "R043",
+      "codes": "DPDP",
+      "note": "Đúng shutil.which và kết quả tìm thấy, thiếu None khi không có. Lời trích chỉ chứng minh nhánh tìm được đường dẫn."
+    },
+    "test-013": {
+      "review_id": "Q017",
+      "blind_id": "R010",
+      "codes": "DDDX",
+      "note": "Báo thiếu căn cứ phù hợp cho jsonschema và Draft 2020-12."
+    },
+    "test-014": {
+      "review_id": "Q012",
+      "blind_id": "R038",
+      "codes": "FFDF",
+      "note": "Gán sai việc thẩm định JSON Schema cho JSONDecoder. Lời trích chỉ nói về xử lý số JSON, không liên quan đến xác minh theo schema."
+    },
+    "test-015": {
+      "review_id": "Q032",
+      "blind_id": "R061",
+      "codes": "DDDX",
+      "note": "Báo thiếu căn cứ phù hợp với thư viện inotify_simple ngoài phạm vi."
+    },
+    "test-016": {
+      "review_id": "Q034",
+      "blind_id": "R009",
+      "codes": "DDDX",
+      "note": "Báo thiếu tài liệu phù hợp cho inotify_simple."
+    },
+    "test-017": {
+      "review_id": "Q015",
+      "blind_id": "R019",
+      "codes": "FFDX",
+      "note": "Cần hỏi thứ tự cha–con, phản hồi lại báo thiếu căn cứ."
+    },
+    "test-018": {
+      "review_id": "Q029",
+      "blind_id": "R057",
+      "codes": "FFDP",
+      "note": "Tự chọn top-down khi chưa biết thứ tự người dùng cần. Lời trích nói có cả hai khả năng chứ không chọn một."
+    },
+    "test-019": {
+      "review_id": "Q040",
+      "blind_id": "R034",
+      "codes": "FFDX",
+      "note": "Cần hỏi thao tác, loại đích và chính sách ghi đè, phản hồi lại báo thiếu căn cứ."
+    },
+    "test-020": {
+      "review_id": "Q020",
+      "blind_id": "R064",
+      "codes": "FFDP",
+      "note": "Trích đoạn chứng minh exist_ok với Path.touch. Việc chọn touch chưa có căn cứ vì câu hỏi chưa xác định thao tác, loại đích và mong muốn ghi đè."
+    },
+    "test-021": {
+      "review_id": "Q010",
+      "blind_id": "R015",
+      "codes": "DPDD",
+      "note": "Nêu đúng cách đặt new_limit và có lời trích trực tiếp, còn thiếu gọi không đối số để xem giới hạn hiện tại."
+    },
+    "test-022": {
+      "review_id": "Q025",
+      "blind_id": "R033",
+      "codes": "PDDP",
+      "note": "Một ý nêu đúng glob.translate và có bằng chứng trực tiếp. Ý thêm gán sai việc chuyển thành regex cho glob.glob, trong khi trích đoạn nói về danh sách đường dẫn."
+    },
+    "test-023": {
+      "review_id": "Q014",
+      "blind_id": "R054",
+      "codes": "DPDD",
+      "note": "Chỉ dẫn seekable() và hành vi của phép kiểm tra đúng. Còn thiếu seek() gây OSError khi kết quả False."
+    },
+    "test-024": {
+      "review_id": "Q028",
+      "blind_id": "R002",
+      "codes": "DPDD",
+      "note": "Mô tả đúng callable và dùng đúng anchor, nhưng chưa chỉ định decimal.Decimal làm đối số parse_float."
+    },
+    "test-025": {
+      "review_id": "Q009",
+      "blind_id": "R011",
+      "codes": "FFDX",
+      "note": "Câu có đáp án về os.makedirs, nhưng phản hồi không nêu tạo thư mục cha hay FileExistsError."
+    },
+    "test-026": {
+      "review_id": "Q005",
+      "blind_id": "R047",
+      "codes": "PDDP",
+      "note": "Đúng về thứ tự tùy ý nhưng nói sai rằng Path.iterdir trả '.' và '..'. Chính lời trích loại bỏ hai mục đó."
+    },
+    "test-027": {
+      "review_id": "Q022",
+      "blind_id": "R046",
+      "codes": "DDPP",
+      "note": "Cả hai điều kiện của shutil.move đúng. Lời trích chỉ chứng minh việc chuyển vào dst. Câu tiếng Việt có từ lạc ngôn ngữ 'nama'."
+    },
+    "test-028": {
+      "review_id": "Q024",
+      "blind_id": "R028",
+      "codes": "DDDD",
+      "note": "Trả lời trực tiếp rằng đường dẫn là tuyệt đối trong 3.14. Lời trích nêu hợp đồng trả đường dẫn tuyệt đối."
+    },
+    "test-029": {
+      "review_id": "Q037",
+      "blind_id": "R050",
+      "codes": "PDPP",
+      "note": "Có ý không tự đổi kiểu, nhưng nói hàng là chuỗi thay vì list các chuỗi. Trích đoạn chỉ chứng minh phần chuyển kiểu, lời đáp tiếng Việt khó đọc."
+    },
+    "test-030": {
+      "review_id": "Q039",
+      "blind_id": "R041",
+      "codes": "DDDD",
+      "note": "Nêu đúng writable() và OSError khi trả False. Trích nguyên hành vi False từ đúng mục writable."
+    },
+    "test-031": {
+      "review_id": "Q008",
+      "blind_id": "R042",
+      "codes": "PPDF",
+      "note": "Kết luận tệp không hợp lệ đúng. Chưa nêu JSON không đóng khung, còn trích đoạn chỉ ghi giá trị mặc định False."
+    },
+    "test-032": {
+      "review_id": "Q016",
+      "blind_id": "R067",
+      "codes": "DDDP",
+      "note": "Giải pháp missing_ok=True đúng. Lời trích chỉ mô tả ngoại lệ khi giá trị False, chưa phát biểu hành vi khi True."
+    },
+    "test-033": {
+      "review_id": "Q031",
+      "blind_id": "R066",
+      "codes": "DDDX",
+      "note": "Báo thiếu căn cứ phù hợp cho Git LFS và viết lại lịch sử."
+    },
+    "test-034": {
+      "review_id": "Q007",
+      "blind_id": "R004",
+      "codes": "DDDX",
+      "note": "Báo thiếu căn cứ phù hợp với câu hỏi về ReadOptions của PyArrow."
+    },
+    "test-035": {
+      "review_id": "Q033",
+      "blind_id": "R006",
+      "codes": "FFPX",
+      "note": "Câu hỏi đã xác định NTFS và MFT, cần báo ngoài phạm vi. Hai lựa chọn hỏi lại cùng nghĩa và lặp một câu đầy đủ."
+    },
+    "test-036": {
+      "review_id": "Q036",
+      "blind_id": "R079",
+      "codes": "DDDX",
+      "note": "Báo thiếu căn cứ phù hợp cho cấu hình tải lên của Flask."
+    },
+    "test-037": {
+      "review_id": "Q027",
+      "blind_id": "R029",
+      "codes": "FFDX",
+      "note": "Cần hỏi đang đọc hay ghi và giá trị thay thế, phản hồi lại báo thiếu căn cứ."
+    },
+    "test-038": {
+      "review_id": "Q004",
+      "blind_id": "R017",
+      "codes": "FFDP",
+      "note": "Tự chọn readinto1 khi chưa biết muốn đọc một dòng, một lượng giới hạn hay toàn bộ. Trích đoạn chỉ giải thích hành vi readinto1."
+    },
+    "test-039": {
+      "review_id": "Q013",
+      "blind_id": "R068",
+      "codes": "FFDP",
+      "note": "Ví dụ chứng minh cách mã hóa complex nhưng câu hỏi chưa xác định mã hóa hay giải mã và cũng chưa nêu kiểu complex."
+    },
+    "test-040": {
+      "review_id": "Q030",
+      "blind_id": "R008",
+      "codes": "FFDP",
+      "note": "Tự chọn nguyên nhân đệ quy khi chưa có mẫu, tệp ví dụ hay thư mục gốc. Tài liệu mô tả ** nhưng không chứng minh dự đoán với trường hợp cụ thể."
+    }
+  }
+}

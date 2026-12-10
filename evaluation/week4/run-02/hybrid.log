@@ -1,0 +1,64 @@
+01/40 test-001 answered (13.63 s)
+02/40 test-002 answered (11.79 s)
+03/40 test-003 answered (5.31 s)
+04/40 test-004 answered (9.35 s)
+05/40 test-005 answered (13.97 s)
+06/40 test-006 OllamaError (28.08 s)
+07/40 test-007 answered (7.22 s)
+08/40 test-008 answered (7.32 s)
+09/40 test-009 needs_clarification (3.13 s)
+10/40 test-010 answered (9.28 s)
+11/40 test-011 needs_clarification (2.47 s)
+12/40 test-012 answered (11.65 s)
+13/40 test-013 insufficient_information (5.00 s)
+14/40 test-014 answered (7.96 s)
+15/40 test-015 insufficient_information (1.23 s)
+16/40 test-016 insufficient_information (3.30 s)
+17/40 test-017 insufficient_information (0.09 s)
+18/40 test-018 answered (11.86 s)
+19/40 test-019 insufficient_information (0.09 s)
+20/40 test-020 answered (13.75 s)
+21/40 test-021 answered (7.60 s)
+22/40 test-022 answered (15.32 s)
+23/40 test-023 answered (9.45 s)
+24/40 test-024 answered (14.43 s)
+25/40 test-025 insufficient_information (3.22 s)
+26/40 test-026 answered (8.35 s)
+27/40 test-027 answered (8.99 s)
+28/40 test-028 answered (6.82 s)
+29/40 test-029 answered (8.07 s)
+30/40 test-030 answered (11.50 s)
+31/40 test-031 answered (20.09 s)
+32/40 test-032 answered (4.96 s)
+33/40 test-033 insufficient_information (2.22 s)
+34/40 test-034 insufficient_information (6.06 s)
+35/40 test-035 needs_clarification (2.64 s)
+36/40 test-036 insufficient_information (2.64 s)
+37/40 test-037 insufficient_information (2.82 s)
+38/40 test-038 answered (12.84 s)
+39/40 test-039 answered (11.66 s)
+40/40 test-040 answered (16.43 s)
+
+# Tổng hợp đánh giá
+
+| Nhóm | Số câu | Có đáp án | Recall@1 | Recall@3 | Đủ nguồn @1 | Đủ nguồn @3 | Đúng trạng thái | Lỗi thực thi | Lỗi xác minh nguồn |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 40 | 24 | 0.667 | 0.833 | 15 | 19 | 26 | 1 | 0 |
+| vi | 20 | 12 | 0.458 | 0.708 | 5 | 8 | 12 | 0 | 0 |
+| en | 20 | 12 | 0.875 | 0.958 | 10 | 11 | 14 | 1 | 0 |
+
+Cặp song ngữ có đủ nguồn trong top 3 ở cả hai câu **3/6**.
+Khởi động **16.577 giây**. Phí API trực tiếp **0 USD**.
+
+| Bước sau khởi động | Số mẫu | p50 (giây) | p95 (giây) |
+|---|---:|---:|---:|
+| retrieval | 40 | 0.033 | 0.046 |
+| answer | 40 | 7.918 | 16.391 |
+| verification | 39 | 0.000 | 0.000 |
+| total | 40 | 7.964 | 16.434 |
+
+## Lỗi thực thi
+
+- `answer/write/OllamaError` (1)
+
+D:\My workspace\Project\AI\rag-project\evaluation\week4\run-02\hybrid

@@ -1,0 +1,218 @@
+{
+    "source_revision":  "e64eaa9cf87e4590b383e1b349d2ff678d86d624",
+    "checkout_head":  "e64eaa9cf87e4590b383e1b349d2ff678d86d624",
+    "started_utc":  "2026-12-10T16:05:28.9493203Z",
+    "freeze_sha256":  "3e9115aa4aee1ec1aab5dbfb6d89662b209e0a237e8bd19f08a7f9a1ee0ac745",
+    "runtime":  {
+                    "python":  "3.13.5",
+                    "os":  "Windows-11-10.0.26300-SP0",
+                    "packages":  {
+                                     "sentence-transformers":  "5.7.0",
+                                     "faiss-cpu":  "1.16.0",
+                                     "torch":  "2.15.0",
+                                     "transformers":  "5.25.1",
+                                     "numpy":  "2.5.5",
+                                     "huggingface-hub":  "2.5.0"
+                                 }
+                },
+    "processor":  {
+                      "Name":  "Intel(R) Core(TM) i7-9850H CPU @ 2.60GHz",
+                      "NumberOfCores":  6,
+                      "NumberOfLogicalProcessors":  12
+                  },
+    "environment":  {
+                        "PYTHONUTF8":  "1",
+                        "PYTHONHASHSEED":  "0",
+                        "HF_HUB_DISABLE_PROGRESS_BARS":  "1",
+                        "HF_HUB_OFFLINE":  "1"
+                    },
+    "ollama_before":  {
+                          "endpoint":  "http://127.0.0.1:11434",
+                          "server_version":  "0.40.21",
+                          "model":  {
+                                        "name":  "qwen2.5:3b",
+                                        "model":  "qwen2.5:3b",
+                                        "modified_at":  "2026-12-03T12:32:57.1732102+07:00",
+                                        "size":  1929912432,
+                                        "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                                        "details":  {
+                                                        "parent_model":  "",
+                                                        "format":  "gguf",
+                                                        "family":  "qwen2",
+                                                        "families":  [
+                                                                         "qwen2"
+                                                                     ],
+                                                        "parameter_size":  "3.1B",
+                                                        "quantization_level":  "Q4_K_M",
+                                                        "context_length":  32768,
+                                                        "embedding_length":  2048,
+                                                        "runner":  "ggml"
+                                                    },
+                                        "capabilities":  [
+                                                             "completion",
+                                                             "tools"
+                                                         ]
+                                    }
+                      },
+    "hashes_before":  {
+                          "evaluation/test.jsonl":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                          "data\\python-docs\\snapshots\\3.14.10-20261203T160505294906Z\\source.zip":  "9dc1b0a1fd22a6cb3a8434d9af94d249f88126a722666d247f5b8baf7738793e",
+                          "data\\python-docs\\snapshots\\3.14.10-20261203T160505294906Z\\manifest.json":  "dd7054fc3ae361a8f84b9fa45ce35ad61aed69992c4d2b326d6613425acea2d2",
+                          "data\\python-docs\\indexes\\week1-audit\\chunks.jsonl":  "baf0c7786207c338d99202bdace272be45afa0f9e54c48747fef3122bfe59b6d",
+                          "data\\python-docs\\indexes\\week1-audit\\index.faiss":  "44f5f29b24b3251d663e2e59d4af4e09b182184515a1e928fdd3210e88a29c5b",
+                          "data\\python-docs\\indexes\\week1-audit\\items.jsonl":  "a3b316876e5e6456eb6ccf2f0128897b77a5fe97bb25cc48b519ad6b0e59aa2f",
+                          "data\\python-docs\\indexes\\week1-audit\\metadata.json":  "0dbb8006394c7712cdebbeca5391823ed241ccb27710019286d33bdda5065a1f",
+                          "src/rag_project/answer.py":  "1c8f015fea2bd76e21b8135174daccbd1130a6056b44fb08d47d3cc45fe11d23",
+                          "src/rag_project/ask.py":  "e7535f14dc2efda54b051ecffafee299daf9b85401de385a428e1e157012af06",
+                          "src/rag_project/retrieval.py":  "53ea0e9031b0099424abac36a6950563dddaaec543af0135b1e6159558b86e68",
+                          "evaluation/evaluate.py":  "18f0cfbef07a10faaea9e5d2d1fd8ed1b3c403b8014961f7de4ff2f9bfeedc20"
+                      },
+    "runs":  [
+                 {
+                     "retriever":  "dense",
+                     "command":  ".\\.venv\\Scripts\\python.exe evaluation/evaluate.py data/python-docs/indexes/week1-audit --questions evaluation/test.jsonl --offline --retriever dense --output evaluation\\week4\\run-02\\dense",
+                     "started_utc":  "2026-12-10T16:05:29.4229018Z",
+                     "ollama_before":  {
+                                           "endpoint":  "http://127.0.0.1:11434",
+                                           "server_version":  "0.40.21",
+                                           "model":  {
+                                                         "name":  "qwen2.5:3b",
+                                                         "model":  "qwen2.5:3b",
+                                                         "modified_at":  "2026-12-03T12:32:57.1732102+07:00",
+                                                         "size":  1929912432,
+                                                         "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                                                         "details":  {
+                                                                         "parent_model":  "",
+                                                                         "format":  "gguf",
+                                                                         "family":  "qwen2",
+                                                                         "families":  [
+                                                                                          "qwen2"
+                                                                                      ],
+                                                                         "parameter_size":  "3.1B",
+                                                                         "quantization_level":  "Q4_K_M",
+                                                                         "context_length":  32768,
+                                                                         "embedding_length":  2048,
+                                                                         "runner":  "ggml"
+                                                                     },
+                                                         "capabilities":  [
+                                                                              "completion",
+                                                                              "tools"
+                                                                          ]
+                                                     }
+                                       },
+                     "questions_sha256_before":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                     "exit_code":  0,
+                     "finished_utc":  "2026-12-10T16:11:59.2144511Z",
+                     "completed_questions":  40,
+                     "questions_sha256_after":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                     "ollama_after":  {
+                                          "endpoint":  "http://127.0.0.1:11434",
+                                          "server_version":  "0.40.21",
+                                          "model":  {
+                                                        "name":  "qwen2.5:3b",
+                                                        "model":  "qwen2.5:3b",
+                                                        "modified_at":  "2026-12-03T12:32:57.1732102+07:00",
+                                                        "size":  1929912432,
+                                                        "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                                                        "details":  {
+                                                                        "parent_model":  "",
+                                                                        "format":  "gguf",
+                                                                        "family":  "qwen2",
+                                                                        "families":  [
+                                                                                         "qwen2"
+                                                                                     ],
+                                                                        "parameter_size":  "3.1B",
+                                                                        "quantization_level":  "Q4_K_M",
+                                                                        "context_length":  32768,
+                                                                        "embedding_length":  2048,
+                                                                        "runner":  "ggml"
+                                                                    },
+                                                        "capabilities":  [
+                                                                             "completion",
+                                                                             "tools"
+                                                                         ]
+                                                    }
+                                      }
+                 },
+                 {
+                     "retriever":  "hybrid",
+                     "command":  ".\\.venv\\Scripts\\python.exe evaluation/evaluate.py data/python-docs/indexes/week1-audit --questions evaluation/test.jsonl --offline --retriever hybrid --output evaluation\\week4\\run-02\\hybrid",
+                     "started_utc":  "2026-12-10T16:11:59.2649061Z",
+                     "ollama_before":  {
+                                           "endpoint":  "http://127.0.0.1:11434",
+                                           "server_version":  "0.40.21",
+                                           "model":  {
+                                                         "name":  "qwen2.5:3b",
+                                                         "model":  "qwen2.5:3b",
+                                                         "modified_at":  "2026-12-03T12:32:57.1732102+07:00",
+                                                         "size":  1929912432,
+                                                         "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                                                         "details":  {
+                                                                         "parent_model":  "",
+                                                                         "format":  "gguf",
+                                                                         "family":  "qwen2",
+                                                                         "families":  [
+                                                                                          "qwen2"
+                                                                                      ],
+                                                                         "parameter_size":  "3.1B",
+                                                                         "quantization_level":  "Q4_K_M",
+                                                                         "context_length":  32768,
+                                                                         "embedding_length":  2048,
+                                                                         "runner":  "ggml"
+                                                                     },
+                                                         "capabilities":  [
+                                                                              "completion",
+                                                                              "tools"
+                                                                          ]
+                                                     }
+                                       },
+                     "questions_sha256_before":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                     "exit_code":  0,
+                     "finished_utc":  "2026-12-10T16:18:00.0984141Z",
+                     "completed_questions":  40,
+                     "questions_sha256_after":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                     "ollama_after":  {
+                                          "endpoint":  "http://127.0.0.1:11434",
+                                          "server_version":  "0.40.21",
+                                          "model":  {
+                                                        "name":  "qwen2.5:3b",
+                                                        "model":  "qwen2.5:3b",
+                                                        "modified_at":  "2026-12-03T12:32:57.1732102+07:00",
+                                                        "size":  1929912432,
+                                                        "digest":  "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                                                        "details":  {
+                                                                        "parent_model":  "",
+                                                                        "format":  "gguf",
+                                                                        "family":  "qwen2",
+                                                                        "families":  [
+                                                                                         "qwen2"
+                                                                                     ],
+                                                                        "parameter_size":  "3.1B",
+                                                                        "quantization_level":  "Q4_K_M",
+                                                                        "context_length":  32768,
+                                                                        "embedding_length":  2048,
+                                                                        "runner":  "ggml"
+                                                                    },
+                                                        "capabilities":  [
+                                                                             "completion",
+                                                                             "tools"
+                                                                         ]
+                                                    }
+                                      }
+                 }
+             ],
+    "finished_utc":  "2026-12-10T16:18:00.1784714Z",
+    "hashes_after":  {
+                         "evaluation/test.jsonl":  "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+                         "data\\python-docs\\snapshots\\3.14.10-20261203T160505294906Z\\source.zip":  "9dc1b0a1fd22a6cb3a8434d9af94d249f88126a722666d247f5b8baf7738793e",
+                         "data\\python-docs\\snapshots\\3.14.10-20261203T160505294906Z\\manifest.json":  "dd7054fc3ae361a8f84b9fa45ce35ad61aed69992c4d2b326d6613425acea2d2",
+                         "data\\python-docs\\indexes\\week1-audit\\chunks.jsonl":  "baf0c7786207c338d99202bdace272be45afa0f9e54c48747fef3122bfe59b6d",
+                         "data\\python-docs\\indexes\\week1-audit\\index.faiss":  "44f5f29b24b3251d663e2e59d4af4e09b182184515a1e928fdd3210e88a29c5b",
+                         "data\\python-docs\\indexes\\week1-audit\\items.jsonl":  "a3b316876e5e6456eb6ccf2f0128897b77a5fe97bb25cc48b519ad6b0e59aa2f",
+                         "data\\python-docs\\indexes\\week1-audit\\metadata.json":  "0dbb8006394c7712cdebbeca5391823ed241ccb27710019286d33bdda5065a1f",
+                         "src/rag_project/answer.py":  "1c8f015fea2bd76e21b8135174daccbd1130a6056b44fb08d47d3cc45fe11d23",
+                         "src/rag_project/ask.py":  "e7535f14dc2efda54b051ecffafee299daf9b85401de385a428e1e157012af06",
+                         "src/rag_project/retrieval.py":  "53ea0e9031b0099424abac36a6950563dddaaec543af0135b1e6159558b86e68",
+                         "evaluation/evaluate.py":  "18f0cfbef07a10faaea9e5d2d1fd8ed1b3c403b8014961f7de4ff2f9bfeedc20"
+                     }
+}

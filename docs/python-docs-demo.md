@@ -1,6 +1,6 @@
 # Demo trợ lý Python Docs Việt–Anh
 
-**Thời lượng kịch bản 4 phút 20 giây. Video chưa được dựng.**
+**Thời lượng 4 phút 20 giây.** Video có chú thích trên màn hình, dựng từ phản hồi và lần đồng bộ của bản ứng viên `403c5c0`, cùng kết quả A/B đã ghi ở tuần 2. [Video MP4](python-docs-demo.mp4)
 
 Chuẩn bị PowerShell trong clone đã khởi động theo [README](../README.md#chạy-api-cục-bộ-bằng-docker-compose). Project demo dùng `rag-week4-rc` và `127.0.0.1:18084`. Trước khi bắt đầu, đợi `/health` trả HTTP 200 và chạy đoạn chuẩn bị để có sẵn hai phản hồi thật. Việc tải image, mô hình và snapshot nằm ngoài thời lượng demo.
 
@@ -37,6 +37,8 @@ $answers['dev-001'].claims | Format-List answer,quote,url
 Start-Process ($answers['dev-001'].claims[0].url)
 ```
 
+Lượt nghiệm thu trả `Path.copy` cho câu Việt và `shutil.copy` cho câu Anh, cùng `index_id` với `/health`. Nguồn tiếng Anh nêu `copy2()` cho thao tác giữ metadata. [JSON câu Việt](../evaluation/qa/week4/compose/ask-before-dev-001.json) · [JSON câu Anh](../evaluation/qa/week4/compose/ask-before-dev-002.json) · [Mục Path.copy](https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.copy) · [Mục shutil.copy](https://docs.python.org/3.14/library/shutil.html#shutil.copy)
+
 ## 1:35–2:45 · Đồng bộ khi nguồn giữ nguyên
 
 1. **1:35–1:58.** Hiện ID trong `/health` và ghi lại giá trị để so sánh.
@@ -55,11 +57,13 @@ docker compose -p rag-week4-rc exec -T api cat "/data/indexes/$($health.index_id
     ConvertFrom-Json | Select-Object python_version,snapshot,archive_sha256
 ```
 
+Lượt nghiệm thu ghi `unchanged` với `new_embeddings: 0`. Health sau lệnh vẫn trả `f00c8e3dac24407c85ee0a32a04530ba`. [JSON đồng bộ](../evaluation/qa/week4/compose/manual-sync.json) · [Health sau đồng bộ](../evaluation/qa/week4/compose/health-after-sync.json)
+
 ## 2:45–4:20 · So sánh dense và hybrid
 
 1. **2:45–3:16.** Hiện câu `dev-025`, “Tôi đã có Path trỏ tới một ảnh. Phương thức nào đọc toàn bộ tệp, và trả kiểu gì?” So sánh top 3 trong lượt A/B tuần 2. Dense đưa `Path.read_bytes` lên hạng 3. Hybrid lấy `Path.open` ở hạng 3. [Lượt A/B tuần 2](python-docs-week-2.md#các-khác-biệt-giữa-hai-cấu-hình)
 2. **3:16–3:48.** Hiện hai ý trả lời đã chấm. Dense nêu `Path.read_bytes()` và kiểu `bytes`. Hybrid đề xuất `Path.open()`, vốn trả đối tượng tệp. Nêu vì sao câu hỏi yêu cầu nội dung đã đọc và kiểu trả về của phương thức là `bytes`.
-3. **3:48–4:20.** Kết thúc bằng quyết định tuần 2. Dense có 9/24 câu có đáp án đạt cả độ đúng, độ đủ và bằng chứng. Hybrid đạt 8/24 với p95 thấp hơn. Tiêu chí chất lượng trên dev được ưu tiên trước độ trễ, nên bản phát hành dùng dense top 3. [Đánh giá cuối trên 40 câu giữ lại](python-docs-week-4.md)
+3. **3:48–4:20.** Hiện kết quả giữ lại của tuần 4, với 3/24 câu đúng, đủ và có bằng chứng cho dense và 5/24 cho hybrid. Kết thúc bằng quyết định đã chốt từ dev tuần 2. Dense đạt 9/24 câu và hybrid đạt 8/24. Tiêu chí chất lượng trên dev được ưu tiên trước độ trễ, nên bản phát hành dùng dense top 3. [Đánh giá cuối trên 40 câu giữ lại](python-docs-week-4.md)
 
 Nếu đã chuẩn bị chỉ mục benchmark và E5 trong cache, dùng các lệnh truy xuất sau để xem ba đoạn và thứ hạng trên cùng truy vấn. Kết quả trả lời đã chấm của ví dụ nằm trong báo cáo tuần 2.
 

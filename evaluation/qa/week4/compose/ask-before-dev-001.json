@@ -1,0 +1,24 @@
+﻿{
+    "case":  "dev-001",
+    "question":  "Làm sao sao chép tệp và cố giữ thời gian sửa đổi?",
+    "http":  200,
+    "elapsed_seconds":  58.3083859,
+    "body":  {
+                 "status":  "answered",
+                 "language":  "vi",
+                 "message":  "",
+                 "claims":  [
+                                {
+                                    "answer":  "Để sao chép tệp và giữ thời gian sửa đổi, hãy sử dụng phương thức copy của pathlib với tham số preserve_metadata đặt thành true. Khả năng này phụ thuộc vào hỗ trợ của nền tảng.",
+                                    "source_id":  "S1",
+                                    "chunk_id":  "3.14.11:https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.copy:1",
+                                    "url":  "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.copy",
+                                    "evidence_id":  "S1.6",
+                                    "start":  459,
+                                    "end":  630,
+                                    "quote":  "Set preserve_metadata to true to ensure that file and directory permissions, flags, last access and modification times, and extended attributes are copied where supported."
+                                }
+                            ],
+                 "index_id":  "f00c8e3dac24407c85ee0a32a04530ba"
+             }
+}

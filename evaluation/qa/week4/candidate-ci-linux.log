@@ -1,0 +1,168 @@
+Release candidate 403c5c083c85affbffcd4a57a64b953504cc7aaf
+Build from the verified API image using the CI dependency commands.
+docker build --file <QA Dockerfile> --progress plain --tag rag-week4-ci:403c5c0 <candidate clone>
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from week4-ci.Dockerfile
+#1 transferring dockerfile: 250B done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/rag-week4-rc-api:latest
+#2 DONE 0.0s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 133B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [internal] load build context
+#4 transferring context: 755B done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [1/6] FROM docker.io/library/rag-week4-rc-api:latest@sha256:2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506
+#5 resolve docker.io/library/rag-week4-rc-api:latest@sha256:2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506 0.0s done
+#5 DONE 0.1s
+System.Management.Automation.RemoteException
+#6 [2/6] WORKDIR /ci
+#6 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [3/6] COPY pyproject.toml ./
+#7 DONE 0.0s
+System.Management.Automation.RemoteException
+#8 [4/6] COPY src/ ./src/
+#8 DONE 0.1s
+System.Management.Automation.RemoteException
+#9 [5/6] RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+#9 0.767 Looking in indexes: https://download.pytorch.org/whl/cpu
+#9 0.768 Requirement already satisfied: torch in /usr/local/lib/python3.12/site-packages (2.15.0+cpu)
+#9 0.772 Requirement already satisfied: filelock in /usr/local/lib/python3.12/site-packages (from torch) (4.2.4)
+#9 0.773 Requirement already satisfied: typing-extensions>=4.13.0 in /usr/local/lib/python3.12/site-packages (from torch) (4.16.0)
+#9 0.774 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.12/site-packages (from torch) (78.1.0)
+#9 0.775 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/site-packages (from torch) (1.14.0)
+#9 0.776 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/site-packages (from torch) (3.7)
+#9 0.777 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/site-packages (from torch) (3.1.6)
+#9 0.778 Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/site-packages (from torch) (2026.9.0)
+#9 0.809 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy>=1.13.3->torch) (1.3.0)
+#9 0.813 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/site-packages (from jinja2->torch) (3.0.3)
+#9 0.981 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 2.1s
+System.Management.Automation.RemoteException
+#10 [6/6] RUN python -m pip install -e '.[test]'
+#10 0.747 Obtaining file:///ci
+#10 0.751   Installing build dependencies: started
+#10 2.982   Installing build dependencies: finished with status 'done'
+#10 2.983   Checking if build backend supports build_editable: started
+#10 3.178   Checking if build backend supports build_editable: finished with status 'done'
+#10 3.180   Getting requirements to build editable: started
+#10 3.425   Getting requirements to build editable: finished with status 'done'
+#10 3.427   Preparing editable metadata (pyproject.toml): started
+#10 3.697   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#10 3.708 Requirement already satisfied: beautifulsoup4<5,>=4.12 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (4.15.0)
+#10 3.953 Collecting httpx<1,>=0.28 (from rag-project==1.0.0)
+#10 4.149   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#10 4.294 Collecting pytest<10,>=8 (from rag-project==1.0.0)
+#10 4.354   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#10 4.368 Requirement already satisfied: soupsieve>=1.6.1 in /usr/local/lib/python3.12/site-packages (from beautifulsoup4<5,>=4.12->rag-project==1.0.0) (4.1.4)
+#10 4.369 Requirement already satisfied: typing-extensions>=4.0.0 in /usr/local/lib/python3.12/site-packages (from beautifulsoup4<5,>=4.12->rag-project==1.0.0) (4.16.0)
+#10 4.372 Requirement already satisfied: anyio in /usr/local/lib/python3.12/site-packages (from httpx<1,>=0.28->rag-project==1.0.0) (4.16.0)
+#10 4.452 Collecting certifi (from httpx<1,>=0.28->rag-project==1.0.0)
+#10 4.511   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#10 4.593 Collecting httpcore==1.* (from httpx<1,>=0.28->rag-project==1.0.0)
+#10 4.652   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#10 4.674 Requirement already satisfied: idna in /usr/local/lib/python3.12/site-packages (from httpx<1,>=0.28->rag-project==1.0.0) (3.21)
+#10 4.676 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.28->rag-project==1.0.0) (0.16.0)
+#10 4.741 Collecting iniconfig>=2 (from pytest<10,>=8->rag-project==1.0.0)
+#10 4.801   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 4.806 Requirement already satisfied: packaging>=24 in /usr/local/lib/python3.12/site-packages (from pytest<10,>=8->rag-project==1.0.0) (26.4)
+#10 4.878 Collecting pluggy<2,>=1.6 (from pytest<10,>=8->rag-project==1.0.0)
+#10 4.940   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 4.944 Requirement already satisfied: pygments>=2.15 in /usr/local/lib/python3.12/site-packages (from pytest<10,>=8->rag-project==1.0.0) (2.21.0)
+#10 4.948 Requirement already satisfied: fastapi<1,>=0.115 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (0.166.0)
+#10 4.949 Requirement already satisfied: uvicorn<1,>=0.34 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (0.56.0)
+#10 4.951 Requirement already satisfied: filelock>=3.16 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (4.2.4)
+#10 4.962 Requirement already satisfied: starlette>=1.6.0 in /usr/local/lib/python3.12/site-packages (from fastapi<1,>=0.115->rag-project==1.0.0) (1.10.0)
+#10 4.964 Requirement already satisfied: pydantic>=2.9.0 in /usr/local/lib/python3.12/site-packages (from fastapi<1,>=0.115->rag-project==1.0.0) (2.14.4)
+#10 4.965 Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.12/site-packages (from fastapi<1,>=0.115->rag-project==1.0.0) (0.4.5)
+#10 4.966 Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.12/site-packages (from fastapi<1,>=0.115->rag-project==1.0.0) (0.0.7)
+#10 4.967 Requirement already satisfied: opentelemetry-api>=1.44.0 in /usr/local/lib/python3.12/site-packages (from fastapi<1,>=0.115->rag-project==1.0.0) (1.46.1)
+#10 4.983 Requirement already satisfied: click>=7.0 in /usr/local/lib/python3.12/site-packages (from uvicorn<1,>=0.34->rag-project==1.0.0) (8.5.1)
+#10 4.988 Requirement already satisfied: sentence-transformers<6,>=5 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (5.7.0)
+#10 4.989 Requirement already satisfied: faiss-cpu<2,>=1.10 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (1.16.1)
+#10 4.990 Requirement already satisfied: numpy<3,>=2 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (2.5.5)
+#10 5.008 Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/site-packages (from pydantic>=2.9.0->fastapi<1,>=0.115->rag-project==1.0.0) (0.8.0)
+#10 5.009 Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.12/site-packages (from pydantic>=2.9.0->fastapi<1,>=0.115->rag-project==1.0.0) (2.50.5)
+#10 5.028 Requirement already satisfied: transformers<6.0.0,>=4.41.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (5.27.0)
+#10 5.029 Requirement already satisfied: tokenizers>=0.19 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (0.23.3)
+#10 5.030 Requirement already satisfied: huggingface-hub>=0.23.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (2.7.0)
+#10 5.037 Requirement already satisfied: torch>=1.11.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (2.15.0+cpu)
+#10 5.041 Requirement already satisfied: scikit-learn>=0.22.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (1.10.0)
+#10 5.042 Requirement already satisfied: scipy>=1.0.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (1.18.1)
+#10 5.044 Requirement already satisfied: tqdm>=4.0.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (4.70.1)
+#10 5.109 Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.12/site-packages (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2026.9.0)
+#10 5.114 Requirement already satisfied: hf-xet<2.0.0,>=1.8.0 in /usr/local/lib/python3.12/site-packages (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.8.2)
+#10 5.116 Requirement already satisfied: httpx2<3,>=2.0.0 in /usr/local/lib/python3.12/site-packages (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2.18.1)
+#10 5.117 Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.12/site-packages (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (6.0.4)
+#10 5.124 Requirement already satisfied: joblib>=1.4.0 in /usr/local/lib/python3.12/site-packages (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.6.0)
+#10 5.125 Requirement already satisfied: narwhals>=2.0.1 in /usr/local/lib/python3.12/site-packages (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2.31.0)
+#10 5.127 Requirement already satisfied: threadpoolctl>=3.5.0 in /usr/local/lib/python3.12/site-packages (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.8.0)
+#10 5.159 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (78.1.0)
+#10 5.160 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.14.0)
+#10 5.162 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.7)
+#10 5.163 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.1.6)
+#10 5.232 Requirement already satisfied: regex>=2025.10.22 in /usr/local/lib/python3.12/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2026.12.8)
+#10 5.233 Requirement already satisfied: typer in /usr/local/lib/python3.12/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.29.3)
+#10 5.234 Requirement already satisfied: safetensors>=0.8.0 in /usr/local/lib/python3.12/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.8.0)
+#10 5.236 Requirement already satisfied: kernels<0.20,>=0.19.1 in /usr/local/lib/python3.12/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.19.1)
+#10 5.265 Requirement already satisfied: httpcore2==2.18.1 in /usr/local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2.18.1)
+#10 5.268 Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.10.5)
+#10 5.283 Requirement already satisfied: cloudpickle>=3.0 in /usr/local/lib/python3.12/site-packages (from joblib>=1.4.0->scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.1.3)
+#10 5.296 Requirement already satisfied: tomlkit>=0.13.3 in /usr/local/lib/python3.12/site-packages (from kernels<0.20,>=0.19.1->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.15.3)
+#10 5.352 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.3.0)
+#10 5.361 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/site-packages (from jinja2->torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.0.3)
+#10 5.367 Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.12/site-packages (from typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.5.4)
+#10 5.368 Requirement already satisfied: rich>=13.8.0 in /usr/local/lib/python3.12/site-packages (from typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (15.0.0)
+#10 5.388 Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.12/site-packages (from rich>=13.8.0->typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (4.3.0)
+#10 5.407 Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0) (0.1.2)
+#10 5.474 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#10 5.598 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#10 5.675 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#10 5.841 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 5.900 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 5.960 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#10 5.995 Building wheels for collected packages: rag-project
+#10 5.999   Building editable for rag-project (pyproject.toml): started
+#10 6.323   Building editable for rag-project (pyproject.toml): finished with status 'done'
+#10 6.323   Created wheel for rag-project: filename=rag_project-1.0.0-0.editable-py3-none-any.whl size=1690 sha256=d19152202d0c2f50669b965696c94e74d1525435c4cf5ec4cd98d8a427fc2f79
+#10 6.324   Stored in directory: /tmp/pip-ephem-wheel-cache-skscdsbm/wheels/97/d0/33/708418b518b27fed314a50062f9543c1e49a46f9c2fb1672bd
+#10 6.327 Successfully built rag-project
+#10 6.392 Installing collected packages: pluggy, iniconfig, certifi, rag-project, pytest, httpcore, httpx
+#10 6.457   Attempting uninstall: rag-project
+#10 6.463     Found existing installation: rag-project 1.0.0
+#10 6.469     Uninstalling rag-project-1.0.0:
+#10 6.489       Successfully uninstalled rag-project-1.0.0
+#10 7.000 Successfully installed certifi-2026.11.20 httpcore-1.0.9 httpx-0.29.0 iniconfig-2.3.1 pluggy-1.7.0 pytest-9.2.0 rag-project-1.0.0
+#10 7.000 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 7.262
+#10 7.262 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 7.262 [notice] To update, run: pip install --upgrade pip
+#10 DONE 7.4s
+System.Management.Automation.RemoteException
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.5s done
+#11 exporting manifest sha256:defa611827b5ec2aac4f1633e4b615b082fabf8624f3aa764c0f9a097b0fabd7 0.0s done
+#11 exporting config sha256:0c454abb551b3d5d79c88ad95ae206449777c238c64f69fedb7b10d188a652c0 0.0s done
+#11 exporting attestation manifest sha256:c395e459fb5051989327a44c095a0f438b36cee80392fc1c3752c3943114a35b 0.0s done
+#11 exporting manifest list sha256:c985e6948c4025c4239e47b3238d776686c3614b7d8b68a106173778e0339b26 0.0s done
+#11 naming to docker.io/library/rag-week4-ci:403c5c0 done
+#11 unpacking to docker.io/library/rag-week4-ci:403c5c0
+#11 unpacking to docker.io/library/rag-week4-ci:403c5c0 0.2s done
+#11 DONE 0.8s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/3um0qms9yxze20m6hdy8h87al
+Docker build exit: 0
+docker run --rm --network none --mount type=bind,source=<candidate clone>,target=/checkout,readonly --workdir /checkout --env HF_HOME=/tmp/rag-ci-hf --env HF_HUB_OFFLINE=1 --env TRANSFORMERS_OFFLINE=1 --env PYTHONPATH=/checkout/src --env PYTHONDONTWRITEBYTECODE=1 rag-week4-ci:403c5c0 python -m pytest -q -s -p no:cacheprovider
+....uuuu.uu..uu.uu.uuuuuuuu.......uu...uu.Week 3 fixture evidence {"initial": {"status": "updated", "index_id": "a3e40b42778d4177a502b7e0e2c35fb3", "new_embeddings": 9, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "unchanged": {"status": "unchanged", "index_id": "a3e40b42778d4177a502b7e0e2c35fb3", "new_embeddings": 0}, "rollover": {"status": "updated", "index_id": "f3a1d1e410254d349f1a005ad4149a44", "new_embeddings": 1, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}, "in_flight": {"index_id": "a3e40b42778d4177a502b7e0e2c35fb3", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "after_failure_and_restart": {"index_id": "f3a1d1e410254d349f1a005ad4149a44", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}}
+...uuuuuuuuuuuuu...........uu.........uu.uuuuuuuu.uuu....
+49 passed, 50 subtests passed in 13.25s
+Network-isolated test exit: 0

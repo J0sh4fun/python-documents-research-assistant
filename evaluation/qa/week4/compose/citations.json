@@ -1,0 +1,12 @@
+﻿[
+    {
+        "url":  "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.copy",
+        "http":  200,
+        "anchor_present":  true
+    },
+    {
+        "url":  "https://docs.python.org/3.14/library/shutil.html#shutil.copy",
+        "http":  200,
+        "anchor_present":  true
+    }
+]

@@ -1,0 +1,13 @@
+Revision: 403c5c083c85affbffcd4a57a64b953504cc7aaf
+Clean checkout: True
+HF_HOME was empty at start: True; HF_HUB_OFFLINE=1; TRANSFORMERS_OFFLINE=1
+Existing Windows 3.13.5 .venv for dependencies, Python modules from this clone via PYTHONPATH.
+Imported module: src\rag_project\cli.py
+candidate import exit: 0
+No broken requirements found.
+pip check exit: 0
+....uuuu.uu..uu.uu.uuuuuuuu.......uu...uu.Week 3 fixture evidence {"initial": {"status": "updated", "index_id": "74b784b2d9ea47bea47e660b5368dd73", "new_embeddings": 9, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "unchanged": {"status": "unchanged", "index_id": "74b784b2d9ea47bea47e660b5368dd73", "new_embeddings": 0}, "rollover": {"status": "updated", "index_id": "e365c1e559474a9093d5c54a5a1fca73", "new_embeddings": 1, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}, "in_flight": {"index_id": "74b784b2d9ea47bea47e660b5368dd73", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "after_failure_and_restart": {"index_id": "e365c1e559474a9093d5c54a5a1fca73", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}}
+...uuuuuuuuuuuuu...........uu.........uu.uuuuuuuu.uuu....
+49 passed, 50 subtests passed in 18.55s
+pytest exit: 0
+docker compose config exit: 0

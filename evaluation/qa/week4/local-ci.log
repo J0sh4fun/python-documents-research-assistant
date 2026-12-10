@@ -1,0 +1,11 @@
+Revision: e64eaa9cf87e4590b383e1b349d2ff678d86d624 + worktree (including CI workflow)
+HF_HOME was empty at start: True; HF_HUB_OFFLINE=1; TRANSFORMERS_OFFLINE=1
+3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]
+pytest 9.2.0 torch 2.15.0+cpu transformers 5.25.1 sentence-transformers 5.7.0 faiss 1.16.0
+No broken requirements found.
+pip check exit: 0
+....uuuu.uu..uu.uu.uuuuuuuu.......uu...uu.Week 3 fixture evidence {"initial": {"status": "updated", "index_id": "a71638ee616a4344adae31d7212e1ecd", "new_embeddings": 9, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "unchanged": {"status": "unchanged", "index_id": "a71638ee616a4344adae31d7212e1ecd", "new_embeddings": 0}, "rollover": {"status": "updated", "index_id": "625a8b3ed0774e77b07a7c183dcbc7c2", "new_embeddings": 1, "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}, "in_flight": {"index_id": "a71638ee616a4344adae31d7212e1ecd", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2"}, "after_failure_and_restart": {"index_id": "625a8b3ed0774e77b07a7c183dcbc7c2", "url": "https://docs.python.org/3.14/library/shutil.html#shutil.copy2-revised"}}
+...uuuuuuuuuuuuu...........uu.........uu.uuuuuuuu.uuu....
+49 passed, 50 subtests passed in 15.68s
+pytest exit: 0
+docker compose config exit: 0

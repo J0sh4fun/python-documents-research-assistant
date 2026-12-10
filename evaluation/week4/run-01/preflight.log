@@ -1,0 +1,10 @@
+Command: & .\evaluation\week4\run.ps1 -RunId run-01
+Exit code: 1
+Completed: dense 0/40, hybrid 0/40 (evaluator was never called)
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'sentence' is not defined
+Cannot inspect benchmark Python environment
+
+Windows PowerShell stripped embedded quotation marks in the Python -c argument for package metadata. The next attempt sent this inspection code via stdin and used a new output directory.

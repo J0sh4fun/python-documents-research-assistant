@@ -1,0 +1,64 @@
+01/40 test-001 answered (17.69 s)
+02/40 test-002 answered (14.43 s)
+03/40 test-003 answered (6.57 s)
+04/40 test-004 answered (7.23 s)
+05/40 test-005 needs_clarification (3.98 s)
+06/40 test-006 OllamaError (30.83 s)
+07/40 test-007 answered (7.03 s)
+08/40 test-008 answered (12.27 s)
+09/40 test-009 needs_clarification (2.76 s)
+10/40 test-010 answered (12.75 s)
+11/40 test-011 needs_clarification (5.72 s)
+12/40 test-012 answered (9.11 s)
+13/40 test-013 insufficient_information (3.45 s)
+14/40 test-014 insufficient_information (3.46 s)
+15/40 test-015 insufficient_information (3.33 s)
+16/40 test-016 insufficient_information (5.93 s)
+17/40 test-017 insufficient_information (0.23 s)
+18/40 test-018 answered (10.05 s)
+19/40 test-019 insufficient_information (0.11 s)
+20/40 test-020 answered (8.42 s)
+21/40 test-021 answered (11.22 s)
+22/40 test-022 answered (18.21 s)
+23/40 test-023 answered (15.63 s)
+24/40 test-024 answered (15.74 s)
+25/40 test-025 answered (8.91 s)
+26/40 test-026 answered (7.31 s)
+27/40 test-027 answered (8.97 s)
+28/40 test-028 answered (19.82 s)
+29/40 test-029 answered (7.67 s)
+30/40 test-030 answered (10.44 s)
+31/40 test-031 answered (20.99 s)
+32/40 test-032 answered (8.02 s)
+33/40 test-033 insufficient_information (2.34 s)
+34/40 test-034 needs_clarification (3.43 s)
+35/40 test-035 insufficient_information (5.74 s)
+36/40 test-036 insufficient_information (4.51 s)
+37/40 test-037 insufficient_information (3.27 s)
+38/40 test-038 answered (11.27 s)
+39/40 test-039 answered (13.90 s)
+40/40 test-040 insufficient_information (1.58 s)
+
+# Tổng hợp đánh giá
+
+| Nhóm | Số câu | Có đáp án | Recall@1 | Recall@3 | Đủ nguồn @1 | Đủ nguồn @3 | Đúng trạng thái | Lỗi thực thi | Lỗi xác minh nguồn |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 40 | 24 | 0.646 | 0.771 | 15 | 18 | 27 | 1 | 0 |
+| vi | 20 | 12 | 0.500 | 0.667 | 6 | 8 | 13 | 0 | 0 |
+| en | 20 | 12 | 0.792 | 0.875 | 9 | 10 | 14 | 1 | 0 |
+
+Cặp song ngữ có đủ nguồn trong top 3 ở cả hai câu **2/6**.
+Khởi động **23.982 giây**. Phí API trực tiếp **0 USD**.
+
+| Bước sau khởi động | Số mẫu | p50 (giây) | p95 (giây) |
+|---|---:|---:|---:|
+| retrieval | 40 | 0.029 | 0.072 |
+| answer | 40 | 7.651 | 19.761 |
+| verification | 39 | 0.000 | 0.000 |
+| total | 40 | 7.672 | 19.823 |
+
+## Lỗi thực thi
+
+- `answer/write/OllamaError` (1)
+
+D:\My workspace\Project\AI\rag-project\evaluation\week4\run-02\dense

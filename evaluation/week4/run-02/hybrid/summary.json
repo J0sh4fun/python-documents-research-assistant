@@ -1,0 +1,123 @@
+{
+  "by_language": {
+    "all": {
+      "questions": 40,
+      "answerable": 24,
+      "status_ok": 26,
+      "invalid_citations": 0,
+      "execution_errors": 1,
+      "recall_at_1": 0.6666666666666666,
+      "complete_at_1": 15,
+      "recall_at_3": 0.8333333333333334,
+      "complete_at_3": 19
+    },
+    "vi": {
+      "questions": 20,
+      "answerable": 12,
+      "status_ok": 12,
+      "invalid_citations": 0,
+      "execution_errors": 0,
+      "recall_at_1": 0.4583333333333333,
+      "complete_at_1": 5,
+      "recall_at_3": 0.7083333333333334,
+      "complete_at_3": 8
+    },
+    "en": {
+      "questions": 20,
+      "answerable": 12,
+      "status_ok": 14,
+      "invalid_citations": 0,
+      "execution_errors": 1,
+      "recall_at_1": 0.875,
+      "complete_at_1": 10,
+      "recall_at_3": 0.9583333333333334,
+      "complete_at_3": 11
+    }
+  },
+  "bilingual_pairs": {
+    "total": 6,
+    "complete_at_3": 3
+  },
+  "errors_by_stage_and_type": {
+    "answer/write/OllamaError": 1
+  },
+  "latency_s": {
+    "retrieval": {
+      "count": 40,
+      "p50": 0.032681099997716956,
+      "p95": 0.04630080000060843
+    },
+    "answer": {
+      "count": 40,
+      "p50": 7.918420400004834,
+      "p95": 16.391411500000686
+    },
+    "verification": {
+      "count": 39,
+      "p50": 1.3600001693703234e-05,
+      "p95": 2.6400004571769387e-05
+    },
+    "total": {
+      "count": 40,
+      "p50": 7.964258800006064,
+      "p95": 16.433942900002876
+    }
+  },
+  "direct_api_cost": {
+    "currency": "USD",
+    "amount": 0,
+    "backend": "local Ollama"
+  },
+  "metadata": {
+    "started_at": "2026-12-10T16:12:16.009837+00:00",
+    "corpus": {
+      "corpus": "python-docs",
+      "snapshot": "3.14.10-20261203T160505294906Z",
+      "python_version": "3.14.10",
+      "archive_sha256": "9dc1b0a1fd22a6cb3a8434d9af94d249f88126a722666d247f5b8baf7738793e",
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "count": 595,
+      "dimension": 384,
+      "chunks_sha256": "baf0c7786207c338d99202bdace272be45afa0f9e54c48747fef3122bfe59b6d",
+      "index_sha256": "44f5f29b24b3251d663e2e59d4af4e09b182184515a1e928fdd3210e88a29c5b"
+    },
+    "index": "D:\\My workspace\\Project\\AI\\rag-project\\data\\python-docs\\indexes\\week1-audit",
+    "questions": "D:\\My workspace\\Project\\AI\\rag-project\\evaluation\\test.jsonl",
+    "questions_sha256": "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0",
+    "answer_model": {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "server_version": "0.40.21",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 768
+      },
+      "step_token_limits": {
+        "plan": 256,
+        "draft": 448,
+        "verify": 192,
+        "rewrite": 160
+      },
+      "timeout_s": 180.0,
+      "load_duration_ns": null
+    },
+    "retriever": "hybrid",
+    "rerank": false,
+    "offline": true,
+    "strict_evidence": false,
+    "context_limit": 3,
+    "definition_candidates": 50,
+    "hybrid_candidates_per_branch": 30,
+    "rrf_k": 60,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75
+  },
+  "startup_s": {
+    "encoder_and_index": 16.36293149999983,
+    "answer_model": 0.21414129999902798,
+    "total": 16.57707279999886
+  }
+}

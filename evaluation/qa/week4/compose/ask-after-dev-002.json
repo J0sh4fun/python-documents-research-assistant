@@ -1,0 +1,24 @@
+﻿{
+    "case":  "dev-002",
+    "question":  "How do I copy a file and try to preserve its modification time?",
+    "http":  200,
+    "elapsed_seconds":  71.777036,
+    "body":  {
+                 "status":  "answered",
+                 "language":  "en",
+                 "message":  "",
+                 "claims":  [
+                                {
+                                    "answer":  "To copy a file and try to preserve its modification time, use the shutil.copy2() function instead of shutil.copy.",
+                                    "source_id":  "S2",
+                                    "chunk_id":  "3.14.11:https://docs.python.org/3.14/library/shutil.html#shutil.copy:1",
+                                    "url":  "https://docs.python.org/3.14/library/shutil.html#shutil.copy",
+                                    "evidence_id":  "S2.9",
+                                    "start":  669,
+                                    "end":  738,
+                                    "quote":  "To preserve all file metadata from the original, use copy2() instead."
+                                }
+                            ],
+                 "index_id":  "f00c8e3dac24407c85ee0a32a04530ba"
+             }
+}

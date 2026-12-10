@@ -1,0 +1,9 @@
+﻿{
+    "http":  200,
+    "body":  {
+                 "ready":  true,
+                 "model":  "qwen2.5:3b",
+                 "retriever":  "dense",
+                 "index_id":  "f00c8e3dac24407c85ee0a32a04530ba"
+             }
+}

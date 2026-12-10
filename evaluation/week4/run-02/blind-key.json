@@ -1,0 +1,322 @@
+{
+  "R001": {
+    "mode": "dense",
+    "review_id": "Q031"
+  },
+  "R002": {
+    "mode": "hybrid",
+    "review_id": "Q028"
+  },
+  "R003": {
+    "mode": "dense",
+    "review_id": "Q001"
+  },
+  "R004": {
+    "mode": "hybrid",
+    "review_id": "Q007"
+  },
+  "R005": {
+    "mode": "dense",
+    "review_id": "Q021"
+  },
+  "R006": {
+    "mode": "hybrid",
+    "review_id": "Q033"
+  },
+  "R007": {
+    "mode": "dense",
+    "review_id": "Q018"
+  },
+  "R008": {
+    "mode": "hybrid",
+    "review_id": "Q030"
+  },
+  "R009": {
+    "mode": "hybrid",
+    "review_id": "Q034"
+  },
+  "R010": {
+    "mode": "hybrid",
+    "review_id": "Q017"
+  },
+  "R011": {
+    "mode": "hybrid",
+    "review_id": "Q009"
+  },
+  "R012": {
+    "mode": "hybrid",
+    "review_id": "Q001"
+  },
+  "R013": {
+    "mode": "dense",
+    "review_id": "Q032"
+  },
+  "R014": {
+    "mode": "hybrid",
+    "review_id": "Q021"
+  },
+  "R015": {
+    "mode": "hybrid",
+    "review_id": "Q010"
+  },
+  "R016": {
+    "mode": "dense",
+    "review_id": "Q040"
+  },
+  "R017": {
+    "mode": "hybrid",
+    "review_id": "Q004"
+  },
+  "R018": {
+    "mode": "dense",
+    "review_id": "Q033"
+  },
+  "R019": {
+    "mode": "hybrid",
+    "review_id": "Q015"
+  },
+  "R020": {
+    "mode": "hybrid",
+    "review_id": "Q006"
+  },
+  "R021": {
+    "mode": "dense",
+    "review_id": "Q037"
+  },
+  "R022": {
+    "mode": "dense",
+    "review_id": "Q004"
+  },
+  "R023": {
+    "mode": "dense",
+    "review_id": "Q038"
+  },
+  "R024": {
+    "mode": "hybrid",
+    "review_id": "Q019"
+  },
+  "R025": {
+    "mode": "dense",
+    "review_id": "Q016"
+  },
+  "R026": {
+    "mode": "dense",
+    "review_id": "Q026"
+  },
+  "R027": {
+    "mode": "dense",
+    "review_id": "Q008"
+  },
+  "R028": {
+    "mode": "hybrid",
+    "review_id": "Q024"
+  },
+  "R029": {
+    "mode": "hybrid",
+    "review_id": "Q027"
+  },
+  "R030": {
+    "mode": "hybrid",
+    "review_id": "Q026"
+  },
+  "R031": {
+    "mode": "dense",
+    "review_id": "Q014"
+  },
+  "R032": {
+    "mode": "dense",
+    "review_id": "Q034"
+  },
+  "R033": {
+    "mode": "hybrid",
+    "review_id": "Q025"
+  },
+  "R034": {
+    "mode": "hybrid",
+    "review_id": "Q040"
+  },
+  "R035": {
+    "mode": "dense",
+    "review_id": "Q011"
+  },
+  "R036": {
+    "mode": "dense",
+    "review_id": "Q028"
+  },
+  "R037": {
+    "mode": "dense",
+    "review_id": "Q003"
+  },
+  "R038": {
+    "mode": "hybrid",
+    "review_id": "Q012"
+  },
+  "R039": {
+    "mode": "dense",
+    "review_id": "Q027"
+  },
+  "R040": {
+    "mode": "dense",
+    "review_id": "Q017"
+  },
+  "R041": {
+    "mode": "hybrid",
+    "review_id": "Q039"
+  },
+  "R042": {
+    "mode": "hybrid",
+    "review_id": "Q008"
+  },
+  "R043": {
+    "mode": "hybrid",
+    "review_id": "Q011"
+  },
+  "R044": {
+    "mode": "hybrid",
+    "review_id": "Q023"
+  },
+  "R045": {
+    "mode": "dense",
+    "review_id": "Q007"
+  },
+  "R046": {
+    "mode": "hybrid",
+    "review_id": "Q022"
+  },
+  "R047": {
+    "mode": "hybrid",
+    "review_id": "Q005"
+  },
+  "R048": {
+    "mode": "dense",
+    "review_id": "Q012"
+  },
+  "R049": {
+    "mode": "dense",
+    "review_id": "Q002"
+  },
+  "R050": {
+    "mode": "hybrid",
+    "review_id": "Q037"
+  },
+  "R051": {
+    "mode": "dense",
+    "review_id": "Q006"
+  },
+  "R052": {
+    "mode": "dense",
+    "review_id": "Q022"
+  },
+  "R053": {
+    "mode": "dense",
+    "review_id": "Q010"
+  },
+  "R054": {
+    "mode": "hybrid",
+    "review_id": "Q014"
+  },
+  "R055": {
+    "mode": "dense",
+    "review_id": "Q023"
+  },
+  "R056": {
+    "mode": "dense",
+    "review_id": "Q036"
+  },
+  "R057": {
+    "mode": "hybrid",
+    "review_id": "Q029"
+  },
+  "R058": {
+    "mode": "hybrid",
+    "review_id": "Q018"
+  },
+  "R059": {
+    "mode": "dense",
+    "review_id": "Q024"
+  },
+  "R060": {
+    "mode": "hybrid",
+    "review_id": "Q002"
+  },
+  "R061": {
+    "mode": "hybrid",
+    "review_id": "Q032"
+  },
+  "R062": {
+    "mode": "hybrid",
+    "review_id": "Q035"
+  },
+  "R063": {
+    "mode": "dense",
+    "review_id": "Q019"
+  },
+  "R064": {
+    "mode": "hybrid",
+    "review_id": "Q020"
+  },
+  "R065": {
+    "mode": "dense",
+    "review_id": "Q015"
+  },
+  "R066": {
+    "mode": "hybrid",
+    "review_id": "Q031"
+  },
+  "R067": {
+    "mode": "hybrid",
+    "review_id": "Q016"
+  },
+  "R068": {
+    "mode": "hybrid",
+    "review_id": "Q013"
+  },
+  "R069": {
+    "mode": "dense",
+    "review_id": "Q035"
+  },
+  "R070": {
+    "mode": "hybrid",
+    "review_id": "Q038"
+  },
+  "R071": {
+    "mode": "dense",
+    "review_id": "Q009"
+  },
+  "R072": {
+    "mode": "dense",
+    "review_id": "Q020"
+  },
+  "R073": {
+    "mode": "dense",
+    "review_id": "Q030"
+  },
+  "R074": {
+    "mode": "dense",
+    "review_id": "Q005"
+  },
+  "R075": {
+    "mode": "dense",
+    "review_id": "Q013"
+  },
+  "R076": {
+    "mode": "hybrid",
+    "review_id": "Q003"
+  },
+  "R077": {
+    "mode": "dense",
+    "review_id": "Q039"
+  },
+  "R078": {
+    "mode": "dense",
+    "review_id": "Q025"
+  },
+  "R079": {
+    "mode": "hybrid",
+    "review_id": "Q036"
+  },
+  "R080": {
+    "mode": "dense",
+    "review_id": "Q029"
+  }
+}

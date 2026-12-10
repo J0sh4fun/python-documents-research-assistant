@@ -1,0 +1,799 @@
+Week 4 Compose smoke from fresh local candidate clone
+[2026-12-10T16:19:36.9081624Z] Clean clone at 403c5c083c85affbffcd4a57a64b953504cc7aaf
+[2026-12-10T16:19:36.9886021Z] docker version --format {{.Client.Version}} {{.Server.Version}} {{.Server.Os}}
+29.0.1 29.0.1 linux
+[2026-12-10T16:19:37.0627365Z] docker exit 0
+[2026-12-10T16:19:37.0713968Z] docker compose version
+Docker Compose version v2.40.3-desktop.1
+[2026-12-10T16:19:37.2196742Z] docker exit 0
+[2026-12-10T16:19:37.2226761Z] docker compose -p rag-week4-rc config --quiet
+[2026-12-10T16:19:37.3854702Z] docker exit 0
+[2026-12-10T16:19:37.3884788Z] docker compose -p rag-week4-rc config --format json
+{
+  "name": "rag-week4-rc",
+  "networks": {
+    "default": {
+      "name": "rag-week4-rc_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "api": {
+      "build": {
+        "context": "D:\\My workspace\\Project\\AI\\rag-project\\data\\qa\\week4-clean-415443ec",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "depends_on": {
+        "ollama": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "HF_HOME": "/hf-cache",
+        "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+        "OLLAMA_MODEL": "qwen2.5:3b",
+        "OLLAMA_URL": "http://ollama:11434",
+        "RAG_MAX_QUESTION_LENGTH": "2000",
+        "RAG_REQUEST_TIMEOUT": "180",
+        "RAG_STATE_DIR": "/data"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=4).close()"
+        ],
+        "timeout": "5s",
+        "interval": "15s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8000,
+          "published": "18084",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "python-docs",
+          "target": "/data",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "e5-cache",
+          "target": "/hf-cache",
+          "volume": {}
+        }
+      ]
+    },
+    "ollama": {
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "ollama",
+          "list"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 12
+      },
+      "image": "ollama/ollama:latest",
+      "networks": {
+        "default": null
+      },
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "ollama-models",
+          "target": "/root/.ollama",
+          "volume": {}
+        }
+      ]
+    },
+    "ollama-init": {
+      "command": [
+        "pull",
+        "qwen2.5:3b"
+      ],
+      "depends_on": {
+        "ollama": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "OLLAMA_HOST": "http://ollama:11434"
+      },
+      "image": "ollama/ollama:latest",
+      "networks": {
+        "default": null
+      }
+    },
+    "sync": {
+      "build": {
+        "context": "D:\\My workspace\\Project\\AI\\rag-project\\data\\qa\\week4-clean-415443ec",
+        "dockerfile": "Dockerfile"
+      },
+      "command": [
+        "rag-project",
+        "sync",
+        "--watch"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "HF_HOME": "/hf-cache",
+        "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+        "OLLAMA_MODEL": "qwen2.5:3b",
+        "OLLAMA_URL": "http://ollama:11434",
+        "RAG_MAX_QUESTION_LENGTH": "2000",
+        "RAG_REQUEST_TIMEOUT": "180",
+        "RAG_STATE_DIR": "/data"
+      },
+      "networks": {
+        "default": null
+      },
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "python-docs",
+          "target": "/data",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "e5-cache",
+          "target": "/hf-cache",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "e5-cache": {
+      "name": "rag-week4-rc_e5-cache"
+    },
+    "ollama-models": {
+      "name": "rag-week4-rc_ollama-models"
+    },
+    "python-docs": {
+      "name": "rag-week4-rc_python-docs"
+    }
+  },
+  "x-python-docs": {
+    "build": ".",
+    "environment": {
+      "HF_HOME": "/hf-cache",
+      "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+      "OLLAMA_MODEL": "qwen2.5:3b",
+      "OLLAMA_URL": "http://ollama:11434",
+      "RAG_MAX_QUESTION_LENGTH": "2000",
+      "RAG_REQUEST_TIMEOUT": "180",
+      "RAG_STATE_DIR": "/data"
+    },
+    "volumes": [
+      "python-docs:/data",
+      "e5-cache:/hf-cache"
+    ]
+  }
+}
+[2026-12-10T16:19:37.5579030Z] docker exit 0
+[2026-12-10T16:19:37.6408172Z] API binding 127.0.0.1:18084
+[2026-12-10T16:19:37.6433863Z] docker volume ls --filter label=com.docker.compose.project=rag-week4-rc --format {{.Name}}
+[2026-12-10T16:19:37.7015300Z] docker exit 0
+[2026-12-10T16:19:37.7037376Z] docker ps -a --filter label=com.docker.compose.project=rag-week4-rc --format {{.Names}}
+[2026-12-10T16:19:37.7624100Z] docker exit 0
+[2026-12-10T16:19:37.7645346Z] No Compose project volumes or containers before startup
+[2026-12-10T16:19:37.7672786Z] docker compose -p rag-week4-rc up -d --build
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.12kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 465B 0.0s done
+#2 DONE 0.1s
+
+#3 [sync internal] load metadata for docker.io/library/python:3.12-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [sync internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.9s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 133B done
+#5 DONE 0.0s
+
+#6 [api 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [api internal] load build context
+#7 transferring context: 95.00kB 0.0s done
+#7 DONE 0.1s
+
+#8 [sync 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [sync 3/6] RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+#9 CACHED
+
+#10 [api 4/6] COPY pyproject.toml ./
+#10 DONE 0.0s
+
+#11 [api 5/6] COPY src/ ./src/
+#11 DONE 0.1s
+
+#11 [sync 5/6] COPY src/ ./src/
+#11 DONE 0.1s
+
+#12 [sync 6/6] RUN python -m pip install '.[serve]'
+#12 1.341 Processing /app
+#12 1.346   Installing build dependencies: started
+#12 3.709   Installing build dependencies: finished with status 'done'
+#12 3.711   Getting requirements to build wheel: started
+#12 4.012   Getting requirements to build wheel: finished with status 'done'
+#12 4.015   Preparing metadata (pyproject.toml): started
+#12 4.283   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 4.532 Collecting beautifulsoup4<5,>=4.12 (from rag-project==1.0.0)
+#12 4.871   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+#12 5.096 Collecting fastapi<1,>=0.115 (from rag-project==1.0.0)
+#12 5.198   Downloading fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
+#12 5.341 Collecting uvicorn<1,>=0.34 (from rag-project==1.0.0)
+#12 5.440   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#12 5.452 Requirement already satisfied: filelock>=3.16 in /usr/local/lib/python3.12/site-packages (from rag-project==1.0.0) (4.2.4)
+#12 5.551 Collecting soupsieve>=1.6.1 (from beautifulsoup4<5,>=4.12->rag-project==1.0.0)
+#12 5.652   Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+#12 5.657 Requirement already satisfied: typing-extensions>=4.0.0 in /usr/local/lib/python3.12/site-packages (from beautifulsoup4<5,>=4.12->rag-project==1.0.0) (4.16.0)
+#12 5.755 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 5.855   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#12 5.937 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 6.038   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#12 6.297 Collecting pydantic>=2.9.0 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 6.395   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#12 6.662 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 6.762   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#12 6.827 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 6.926   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#12 7.006 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->rag-project==1.0.0)
+#12 7.103   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#12 7.182 Collecting click>=7.0 (from uvicorn<1,>=0.34->rag-project==1.0.0)
+#12 7.280   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#12 7.344 Collecting h11>=0.8 (from uvicorn<1,>=0.34->rag-project==1.0.0)
+#12 7.444   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#12 7.524 Collecting sentence-transformers<6,>=5 (from rag-project==1.0.0)
+#12 7.629   Downloading sentence_transformers-5.7.0-py3-none-any.whl.metadata (18 kB)
+#12 7.762 Collecting faiss-cpu<2,>=1.10 (from rag-project==1.0.0)
+#12 7.863   Downloading faiss_cpu-1.16.1-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+#12 8.233 Collecting numpy<3,>=2 (from rag-project==1.0.0)
+#12 8.332   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#12 8.421 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi<1,>=0.115->rag-project==1.0.0)
+#12 8.519   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#12 8.605 Collecting packaging (from faiss-cpu<2,>=1.10->rag-project==1.0.0)
+#12 8.703   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#12 8.774 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi<1,>=0.115->rag-project==1.0.0)
+#12 8.873   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#12 9.972 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi<1,>=0.115->rag-project==1.0.0)
+#12 10.07   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#12 10.24 Collecting transformers<6.0.0,>=4.41.0 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 10.34   Downloading transformers-5.27.0-py3-none-any.whl.metadata (27 kB)
+#12 10.74 Collecting tokenizers>=0.19 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 10.84   Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+#12 10.99 Collecting huggingface-hub>=0.23.0 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 11.09   Downloading huggingface_hub-2.7.0-py3-none-any.whl.metadata (16 kB)
+#12 11.12 Requirement already satisfied: torch>=1.11.0 in /usr/local/lib/python3.12/site-packages (from sentence-transformers<6,>=5->rag-project==1.0.0) (2.15.0+cpu)
+#12 11.30 Collecting scikit-learn>=0.22.0 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 11.40   Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#12 11.63 Collecting scipy>=1.0.0 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 11.72   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#12 11.87 Collecting tqdm>=4.0.0 (from sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 11.97   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+#12 12.02 Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.12/site-packages (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0) (2026.9.0)
+#12 12.12 Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 12.22   Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+#12 12.30 Collecting httpx2<3,>=2.0.0 (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 12.39   Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+#12 12.53 Collecting pyyaml>=5.1 (from huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 12.63   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#12 12.74 Collecting joblib>=1.4.0 (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 12.84   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#12 12.95 Collecting narwhals>=2.0.1 (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 13.06   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#12 13.13 Collecting threadpoolctl>=3.5.0 (from scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 13.23   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#12 13.30 Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (78.1.0)
+#12 13.30 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.14.0)
+#12 13.30 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.7)
+#12 13.30 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/site-packages (from torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.1.6)
+#12 13.99 Collecting regex>=2025.10.22 (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 14.09   Downloading regex-2026.12.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+#12 14.19 Collecting typer (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 14.29   Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+#12 14.48 Collecting safetensors>=0.8.0 (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 14.58   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+#12 14.71 Collecting kernels<0.20,>=0.19.1 (from transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 14.81   Downloading kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.2 kB)
+#12 14.91 Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.01   Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+#12 15.09 Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub>=0.23.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.19   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#12 15.26 Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=0.22.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.36   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#12 15.45 Collecting tomlkit>=0.13.3 (from kernels<0.20,>=0.19.1->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.55   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+#12 15.58 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (1.3.0)
+#12 15.59 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/site-packages (from jinja2->torch>=1.11.0->sentence-transformers<6,>=5->rag-project==1.0.0) (3.0.3)
+#12 15.68 Collecting shellingham>=1.3.0 (from typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.78   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#12 15.88 Collecting rich>=13.8.0 (from typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 15.98   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#12 16.07 Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 16.17   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#12 16.25 Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 16.35   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#12 16.42 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers<6.0.0,>=4.41.0->sentence-transformers<6,>=5->rag-project==1.0.0)
+#12 16.52   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#12 16.64 Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+#12 16.76 Downloading fastapi-0.166.0-py3-none-any.whl (161 kB)
+#12 16.89 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#12 17.00 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#12 17.10 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#12 17.22 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#12 17.33 Downloading faiss_cpu-1.16.1-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (20.2 MB)
+#12 18.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.2/20.2 MB 18.7 MB/s eta 0:00:00
+#12 18.56 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#12 18.66 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#12 19.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 26.4 MB/s eta 0:00:00
+#12 19.36 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#12 19.47 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#12 19.58 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#12 19.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 30.8 MB/s eta 0:00:00
+#12 19.77 Downloading sentence_transformers-5.7.0-py3-none-any.whl (611 kB)
+#12 19.79    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 611.3/611.3 kB 41.0 MB/s eta 0:00:00
+#12 19.89 Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+#12 19.99 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#12 20.09 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#12 20.19 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#12 20.29 Downloading huggingface_hub-2.7.0-py3-none-any.whl (869 kB)
+#12 20.35    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 870.0/870.0 kB 13.9 MB/s eta 0:00:00
+#12 20.45 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#12 20.56 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#12 20.68 Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)
+#12 21.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 24.3 MB/s eta 0:00:00
+#12 21.20 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#12 23.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 19.2 MB/s eta 0:00:00
+#12 23.14 Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#12 23.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 10.8 MB/s eta 0:00:00
+#12 23.56 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+#12 23.66 Downloading transformers-5.27.0-py3-none-any.whl (14.0 MB)
+#12 24.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 16.6 MB/s eta 0:00:00
+#12 24.61 Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#12 24.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 14.5 MB/s eta 0:00:00
+#12 25.05 Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+#12 25.25 Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+#12 25.38 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#12 25.50 Downloading kernels-0.19.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.7 MB)
+#12 25.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 14.6 MB/s eta 0:00:00
+#12 25.82 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#12 25.93 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+#12 25.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 22.6 MB/s eta 0:00:00
+#12 26.08 Downloading regex-2026.12.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (823 kB)
+#12 26.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 823.7/823.7 kB 31.5 MB/s eta 0:00:00
+#12 26.21 Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+#12 26.33 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#12 26.43 Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+#12 26.53 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#12 26.63 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#12 26.75 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#12 26.86 Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+#12 26.96 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#12 27.07 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#12 27.17 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#12 27.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 32.9 MB/s eta 0:00:00
+#12 27.33 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#12 27.71 Building wheels for collected packages: rag-project
+#12 27.71   Building wheel for rag-project (pyproject.toml): started
+#12 27.98   Building wheel for rag-project (pyproject.toml): finished with status 'done'
+#12 27.98   Created wheel for rag-project: filename=rag_project-1.0.0-py3-none-any.whl size=34421 sha256=6d64a3dffea069996f55116d7a006ed65e01b3ca39cbcd6281b9e4fd85e65d3c
+#12 27.98   Stored in directory: /tmp/pip-ephem-wheel-cache-fsw7srnb/wheels/54/1b/b7/aa63e25c8f14f4f2ae7b04e6097bdecb770e455c5c1ee0a600
+#12 27.98 Successfully built rag-project
+#12 28.14 Installing collected packages: typing-inspection, truststore, tqdm, tomlkit, threadpoolctl, soupsieve, shellingham, safetensors, regex, pyyaml, pygments, pydantic-core, packaging, opentelemetry-api, numpy, narwhals, mdurl, idna, hf-xet, h11, cloudpickle, click, annotated-types, annotated-doc, uvicorn, scipy, pydantic, markdown-it-py, joblib, httpcore2, faiss-cpu, beautifulsoup4, anyio, starlette, scikit-learn, rich, rag-project, httpx2, typer, huggingface-hub, fastapi, tokenizers, kernels, transformers, sentence-transformers
+#12 60.25 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 beautifulsoup4-4.15.0 click-8.5.1 cloudpickle-3.1.3 faiss-cpu-1.16.1 fastapi-0.166.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.7.0 idna-3.21 joblib-1.6.0 kernels-0.19.1 markdown-it-py-4.3.0 mdurl-0.1.2 narwhals-2.31.0 numpy-2.5.5 opentelemetry-api-1.46.1 packaging-26.4 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyyaml-6.0.4 rag-project-1.0.0 regex-2026.12.8 rich-15.0.0 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sentence-transformers-5.7.0 shellingham-1.5.4 soupsieve-4.1.4 starlette-1.10.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 tqdm-4.70.1 transformers-5.27.0 truststore-0.10.5 typer-0.29.3 typing-inspection-0.4.5 uvicorn-0.56.0
+#12 60.25 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 60.98
+#12 60.98 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#12 60.98 [notice] To update, run: pip install --upgrade pip
+#12 DONE 61.9s
+
+#12 [api 6/6] RUN python -m pip install '.[serve]'
+#12 DONE 61.9s
+
+#13 [sync] exporting to image
+#13 exporting layers
+#13 ...
+
+#14 [api] exporting to image
+#14 ...
+
+#13 [sync] exporting to image
+#13 exporting layers 25.8s done
+#13 exporting manifest sha256:4b6d63924df8e2464b50d5f53381cc1772d469242bb8b5a618292ee304ca6708 0.0s done
+#13 exporting config sha256:3a3d3e1b330ec692dcd084b15e9b162f0e49b185aaa75d93f1afd96ca083531a 0.0s done
+#13 exporting attestation manifest sha256:ed1cd1b928cab1d2fb8a45b5896235f937fcc448a92d6cd770f7acf1475d188f 0.1s done
+#13 exporting manifest list sha256:8fb5e81ffda0b2d5b419d4eb0cc25f641d982b80fe627bac4e7aa35e3baed74c
+#13 exporting manifest list sha256:8fb5e81ffda0b2d5b419d4eb0cc25f641d982b80fe627bac4e7aa35e3baed74c 0.0s done
+#13 naming to docker.io/library/rag-week4-rc-sync:latest done
+#13 unpacking to docker.io/library/rag-week4-rc-sync:latest
+#13 unpacking to docker.io/library/rag-week4-rc-sync:latest 9.1s done
+#13 DONE 35.1s
+
+#14 [api] exporting to image
+#14 exporting layers 25.8s done
+#14 exporting manifest sha256:b795a2d9a06e738a30c3d7cda6e9740ce3643a0706d6350bf0bd5ebf38679cf2 0.0s done
+#14 exporting config sha256:e03571564c9829106118437860360995d75aff6c3b13cda2308e4a92538018e6 0.0s done
+#14 exporting attestation manifest sha256:e00ffde2987182617fb68f6e76ad6bef895b74a3158450f97368e2ad57e2f557 0.1s done
+#14 exporting manifest list sha256:2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506 0.0s done
+#14 naming to docker.io/library/rag-week4-rc-api:latest done
+#14 unpacking to docker.io/library/rag-week4-rc-api:latest 9.1s done
+#14 DONE 35.1s
+
+#15 [sync] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [api] resolving provenance for metadata file
+#16 DONE 0.0s
+ rag-week4-rc-sync  Built
+ rag-week4-rc-api  Built
+ Network rag-week4-rc_default  Creating
+ Network rag-week4-rc_default  Created
+ Volume rag-week4-rc_python-docs  Creating
+ Volume rag-week4-rc_python-docs  Created
+ Volume rag-week4-rc_e5-cache  Creating
+ Volume rag-week4-rc_e5-cache  Created
+ Volume rag-week4-rc_ollama-models  Creating
+ Volume rag-week4-rc_ollama-models  Created
+ Container rag-week4-rc-ollama-1  Creating
+ Container rag-week4-rc-sync-1  Creating
+ Container rag-week4-rc-sync-1  Created
+ Container rag-week4-rc-ollama-1  Created
+ Container rag-week4-rc-ollama-init-1  Creating
+ Container rag-week4-rc-api-1  Creating
+ Container rag-week4-rc-ollama-init-1  Created
+ Container rag-week4-rc-api-1  Created
+ Container rag-week4-rc-ollama-1  Starting
+ Container rag-week4-rc-sync-1  Starting
+ Container rag-week4-rc-sync-1  Started
+ Container rag-week4-rc-ollama-1  Started
+ Container rag-week4-rc-ollama-1  Waiting
+ Container rag-week4-rc-api-1  Starting
+ Container rag-week4-rc-api-1  Started
+ Container rag-week4-rc-ollama-1  Healthy
+ Container rag-week4-rc-ollama-init-1  Starting
+ Container rag-week4-rc-ollama-init-1  Started
+[2026-12-10T16:21:26.4324046Z] docker exit 0
+[2026-12-10T16:21:26.4440254Z] docker compose -p rag-week4-rc ps -a
+NAME                         IMAGE                  COMMAND                  SERVICE       CREATED         STATUS                            PORTS
+rag-week4-rc-api-1           rag-week4-rc-api       "uvicorn rag_project…"   api           7 seconds ago   Up 6 seconds (health: starting)   127.0.0.1:18084->8000/tcp
+rag-week4-rc-ollama-1        ollama/ollama:latest   "/bin/ollama serve"      ollama        8 seconds ago   Up 6 seconds (healthy)            11434/tcp
+rag-week4-rc-ollama-init-1   ollama/ollama:latest   "/bin/ollama pull qw…"   ollama-init   7 seconds ago   Up Less than a second             11434/tcp
+rag-week4-rc-sync-1          rag-week4-rc-sync      "rag-project sync --…"   sync          8 seconds ago   Up 6 seconds
+[2026-12-10T16:21:26.8662063Z] docker exit 0
+[2026-12-10T16:21:26.8707320Z] docker compose -p rag-week4-rc logs --tail 100 ollama-init sync api
+sync-1  | 2026-12-10 16:21:21,086 INFO Loading faiss with AVX2 support.
+sync-1  | 2026-12-10 16:21:21,087 INFO Could not load library with AVX2 support due to:
+sync-1  | ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+sync-1  | 2026-12-10 16:21:21,087 INFO Loading faiss.
+sync-1  | 2026-12-10 16:21:21,143 INFO Successfully loaded faiss.
+[2026-12-10T16:21:27.2982066Z] docker exit 0
+[2026-12-10T16:21:27.4299336Z] GET /health (before): The underlying connection was closed: The connection was closed unexpectedly.
+[2026-12-10T16:21:42.5073328Z] GET /health (before): The remote server returned an error: (503) Server Unavailable.
+[2026-12-10T16:24:18.2938098Z] GET /health (before) HTTP 200 index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:24:18.2984119Z] docker compose -p rag-week4-rc images -q api
+2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506
+[2026-12-10T16:24:18.6104396Z] docker exit 0
+[2026-12-10T16:24:18.6174874Z] docker compose -p rag-week4-rc images -q ollama
+8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+[2026-12-10T16:24:18.9105439Z] docker exit 0
+[2026-12-10T16:24:18.9135433Z] docker image inspect --format {{.Id}} {{json .RepoDigests}} {{.Os}}/{{.Architecture}} 2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506 8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+sha256:2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506 ["rag-week4-rc-api@sha256:2caa2ad5125f9f339d9024318afcd580259a8ff4e207f30fa0a218afa0e20506"] linux/amd64
+sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd ["ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd"] linux/amd64
+[2026-12-10T16:24:19.0659523Z] docker exit 0
+[2026-12-10T16:24:19.0697504Z] docker compose -p rag-week4-rc exec -T api python -c from importlib.metadata import version; print(version('rag-project'))
+1.0.0
+[2026-12-10T16:24:19.5946799Z] docker exit 0
+[2026-12-10T16:24:19.6003097Z] docker compose -p rag-week4-rc exec -T ollama ollama --version
+ollama version is 0.40.21
+[2026-12-10T16:24:20.1109538Z] docker exit 0
+[2026-12-10T16:24:20.1163385Z] docker compose -p rag-week4-rc exec -T api python -c import json; from urllib.request import urlopen; tags = json.load(urlopen('http://ollama:11434/api/tags')); print(json.dumps(tags))
+{"models": [{"name": "qwen2.5:3b", "model": "qwen2.5:3b", "modified_at": "2026-12-10T16:23:02.34107554Z", "size": 1929912432, "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b", "details": {"parent_model": "", "format": "gguf", "family": "qwen2", "families": ["qwen2"], "parameter_size": "3.1B", "quantization_level": "Q4_K_M", "context_length": 32768, "embedding_length": 2048, "runner": "ggml"}, "capabilities": ["completion", "tools"]}]}
+[2026-12-10T16:24:20.6288173Z] docker exit 0
+[2026-12-10T16:24:20.6384637Z] docker compose -p rag-week4-rc exec -T api cat /data/indexes/f00c8e3dac24407c85ee0a32a04530ba/metadata.json
+{
+  "corpus": "python-docs",
+  "snapshot": "3.14.11-20261210T162233817983Z",
+  "python_version": "3.14.11",
+  "archive_sha256": "d039477dbe68fe7c90f8a3300a98efbadcb62f30241d7965564b892f5a49339e",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "count": 595,
+  "dimension": 384,
+  "chunks_sha256": "fd3214d01fa5495506dad274681312769b50376f1a84876ddb75fd6dbea95a3b",
+  "index_sha256": "c34f12732639195bcdccb3c8810349d40b1071fff7e1f6860d2cb46777724512"
+}
+[2026-12-10T16:24:21.0903236Z] docker exit 0
+[2026-12-10T16:24:21.1914299Z] POST /ask (before, dev-001)
+[2026-12-10T16:25:19.5170820Z] POST /ask (before, dev-001) HTTP 200 status=answered index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:25:19.5543576Z] POST /ask (before, dev-002)
+[2026-12-10T16:26:34.8645114Z] POST /ask (before, dev-002) HTTP 200 status=answered index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:26:34.8695687Z] docker compose -p rag-week4-rc restart api ollama sync
+ Container rag-week4-rc-ollama-1  Restarting
+ Container rag-week4-rc-api-1  Restarting
+ Container rag-week4-rc-sync-1  Restarting
+ Container rag-week4-rc-ollama-1  Started
+ Container rag-week4-rc-api-1  Started
+ Container rag-week4-rc-sync-1  Started
+[2026-12-10T16:26:37.6799602Z] docker exit 0
+[2026-12-10T16:26:37.7179409Z] GET /health (after): The underlying connection was closed: The connection was closed unexpectedly.
+[2026-12-10T16:26:59.4419238Z] GET /health (after) HTTP 200 index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:26:59.4751183Z] POST /ask (after, dev-001)
+[2026-12-10T16:27:59.0685062Z] POST /ask (after, dev-001) HTTP 200 status=answered index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:27:59.0776481Z] POST /ask (after, dev-002)
+[2026-12-10T16:29:10.8608208Z] POST /ask (after, dev-002) HTTP 200 status=answered index=f00c8e3dac24407c85ee0a32a04530ba
+[2026-12-10T16:29:10.8663659Z] docker compose -p rag-week4-rc run --rm --no-deps sync rag-project sync
+{"status": "unchanged", "index_id": "f00c8e3dac24407c85ee0a32a04530ba", "new_embeddings": 0}
+[2026-12-10T16:29:32.1067319Z] docker exit 0
+[2026-12-10T16:29:32.1402149Z] docker compose -p rag-week4-rc exec -T ollama ollama list
+NAME          ID              SIZE      MODIFIED
+qwen2.5:3b    357c53fb659c    1.9 GB    6 minutes ago
+[2026-12-10T16:29:32.6043255Z] docker exit 0
+[2026-12-10T16:29:32.6078647Z] docker compose -p rag-week4-rc logs --tail 100 ollama-init sync api
+sync-1         | 2026-12-10 16:21:21,086 INFO Loading faiss with AVX2 support.
+sync-1         | 2026-12-10 16:21:21,087 INFO Could not load library with AVX2 support due to:
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠙ pulling manifest
+sync-1         | ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+sync-1         | 2026-12-10 16:21:21,087 INFO Loading faiss.
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠹ pulling manifest
+sync-1         | 2026-12-10 16:21:21,143 INFO Successfully loaded faiss.
+sync-1         | 2026-12-10 16:22:44,945 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠸ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+sync-1         | 2026-12-10 16:22:45,232 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config.json "HTTP/1.1 307 Temporary Redirect"
+sync-1         | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠼ pulling manifest
+sync-1         | 2026-12-10 16:22:45,233 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+sync-1         | 2026-12-10 16:22:45,270 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/config.json?[query omitted] "HTTP/1.1 200 OK"
+ollama-init-1  | verifying sha256 digest ⠴ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠦ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+sync-1         | 2026-12-10 16:22:45,579 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+ollama-init-1  | verifying sha256 digest ⠧ pulling manifest
+sync-1         | 2026-12-10 16:22:45,613 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:45,908 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/additional_chat_templates?[query omitted] "HTTP/1.1 404 Not Found"
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+sync-1         | 2026-12-10 16:22:46,200 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:46,489 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/sentencepiece.bpe.model "HTTP/1.1 200 OK"
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠇ pulling manifest
+sync-1         | 2026-12-10 16:22:46,830 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small/xet-read-token/614241f622f53c4eeff9890bdc4f31cfecc418b3 "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:49,927 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:52,401 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/added_tokens.json "HTTP/1.1 404 Not Found"
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠏ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠋ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠙ pulling manifest
+sync-1         | 2026-12-10 16:22:52,687 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+sync-1         | 2026-12-10 16:22:52,718 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/special_tokens_map.json?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:53,002 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/chat_template.jinja "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:22:55,898 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:58,327 INFO No device provided, using cpu
+sync-1         | 2026-12-10 16:22:58,602 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/modules.json "HTTP/1.1 307 Temporary Redirect"
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+sync-1         | 2026-12-10 16:22:58,638 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/modules.json?[query omitted] "HTTP/1.1 200 OK"
+ollama-init-1  | verifying sha256 digest ⠹ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠸ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+sync-1         | 2026-12-10 16:22:58,932 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:22:58,933 INFO Loading SentenceTransformer model from intfloat/multilingual-e5-small.
+ollama-init-1  | verifying sha256 digest ⠼ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+sync-1         | 2026-12-10 16:22:59,214 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:22:59,501 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md "HTTP/1.1 307 Temporary Redirect"
+sync-1         | 2026-12-10 16:22:59,541 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:22:59,873 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+sync-1         | 2026-12-10 16:22:59,907 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/sentence_bert_config.json?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:23:00,210 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/adapter_config.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:23:00,612 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/model.safetensors "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:23:18,967 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/processor_config.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:23:19,249 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/preprocessor_config.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:23:19,536 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:23:19,849 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3/additional_chat_templates?[query omitted] "HTTP/1.1 404 Not Found"
+sync-1         | 2026-12-10 16:23:20,139 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3?[query omitted] "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:23:22,963 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:23:23,642 INFO HTTP Request: HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+sync-1         | 2026-12-10 16:23:23,673 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/multilingual-e5-small/614241f622f53c4eeff9890bdc4f31cfecc418b3/1_Pooling%2Fconfig.json?[query omitted] "HTTP/1.1 200 OK"
+ollama-init-1  | verifying sha256 digest ⠴ pulling manifest
+sync-1         | 2026-12-10 16:23:24,006 INFO HTTP Request: GET https://huggingface.co/api/models/intfloat/multilingual-e5-small "HTTP/1.1 200 OK"
+sync-1         | 2026-12-10 16:24:10,008 INFO Python Docs sync: {'status': 'updated', 'index_id': 'f00c8e3dac24407c85ee0a32a04530ba', 'new_embeddings': 595}
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠦ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠧ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠇ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠏ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠋ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠙ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠹ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠸ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠼ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠴ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠦ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠧ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠇ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠏ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠋ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠙ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest ⠹ pulling manifest
+ollama-init-1  | pulling 5ee4f07cdb9b: 100% ▕█████████████████ ▏ 1.9 GB/1.9 GB   23 MB/s      0s
+ollama-init-1  | pulling 161ddde4c9cd: 100% ▕██████████████████▏  487 B
+ollama-init-1  | verifying sha256 digest
+ollama-init-1  | writing manifest
+ollama-init-1  | success
+api-1          | INFO:     Started server process [1]
+api-1          | INFO:     Waiting for application startup.
+api-1          | INFO:     Application startup complete.
+api-1          | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1          | INFO:     172.20.0.1:56382 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:47188 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:34116 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:48844 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:34122 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:48874 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:60078 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:60082 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:45600 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:50538 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:45616 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42334 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42336 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:56516 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42958 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42964 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:33290 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:54652 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:33300 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:40724 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:40740 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:41036 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:58930 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:58932 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:45060 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:60934 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:45064 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42480 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:42490 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:36094 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:44142 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:44158 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:48994 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:56138 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:49010 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:54570 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:54584 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     127.0.0.1:38098 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:52580 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:52588 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | INFO:     172.20.0.1:52204 - "GET /health HTTP/1.1" 503 Service Unavailable
+api-1          | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+api-1          | INFO:     172.20.0.1:52220 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:50852 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:48004 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:55098 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:35210 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     172.20.0.1:54960 - "POST /ask HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:32944 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:40290 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:35392 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:55476 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:60616 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     172.20.0.1:50992 - "POST /ask HTTP/1.1" 200 OK
+api-1          | INFO:     Shutting down
+api-1          | INFO:     Waiting for application shutdown.
+api-1          | INFO:     Application shutdown complete.
+api-1          | INFO:     Finished server process [1]
+api-1          | INFO:     Started server process [1]
+api-1          | INFO:     Waiting for application startup.
+api-1          | INFO:     Application startup complete.
+api-1          | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1          | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+api-1          | INFO:     172.20.0.1:36736 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:35996 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:58916 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:54510 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:56052 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     172.20.0.1:40614 - "POST /ask HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:53952 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:39346 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:58190 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:36082 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:38802 - "GET /health HTTP/1.1" 200 OK
+api-1          | INFO:     172.20.0.1:34696 - "POST /ask HTTP/1.1" 200 OK
+api-1          | INFO:     127.0.0.1:52224 - "GET /health HTTP/1.1" 200 OK
+[2026-12-10T16:29:32.9068282Z] docker exit 0
+[2026-12-10T16:29:34.2422085Z] Citation anchor verified in HTTP 200: https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.copy
+[2026-12-10T16:29:34.9293928Z] Citation anchor verified in HTTP 200: https://docs.python.org/3.14/library/shutil.html#shutil.copy
+[2026-12-10T16:29:35.0092820Z] PASS all live Compose smoke checks
+
+[2026-12-10T16:29:52.1595446Z] Additional README GET /health after manual sync HTTP 200, same index f00c8e3dac24407c85ee0a32a04530ba

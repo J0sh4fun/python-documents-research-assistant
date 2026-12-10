@@ -1,0 +1,9 @@
+Week 4 Compose smoke from fresh local candidate clone
+[2026-12-10T16:18:55.9884424Z] FAIL: Unexpected checkout revision or dirty clone.
+[2026-12-10T16:18:56.0716317Z] docker compose -p rag-week4-rc ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[2026-12-10T16:18:56.2898854Z] docker exit 0
+[2026-12-10T16:18:56.3095202Z] docker compose -p rag-week4-rc logs --tail 100 ollama-init sync api
+[2026-12-10T16:18:56.4900865Z] docker exit 0
+
+Git stderr reported dubious ownership for the clean clone when accessed by the escalated Windows account.

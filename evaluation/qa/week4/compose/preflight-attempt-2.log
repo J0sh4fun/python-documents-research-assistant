@@ -1,0 +1,8 @@
+Week 4 Compose smoke from fresh local candidate clone
+[2026-12-10T16:19:12.4174652Z] Clean clone at 403c5c083c85affbffcd4a57a64b953504cc7aaf
+[2026-12-10T16:19:12.5145931Z] FAIL: The process cannot access the file 'D:\My workspace\Project\AI\rag-project\evaluation\qa\week4\compose\commands.log' because it is being used by another process.
+[2026-12-10T16:19:12.5178179Z] docker compose -p rag-week4-rc ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+[2026-12-10T16:19:12.7033708Z] docker exit 0
+[2026-12-10T16:19:12.7113284Z] docker compose -p rag-week4-rc logs --tail 100 ollama-init sync api
+[2026-12-10T16:19:12.8812364Z] docker exit 0

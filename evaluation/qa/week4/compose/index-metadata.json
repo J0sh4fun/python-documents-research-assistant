@@ -1,0 +1,12 @@
+﻿{
+    "corpus":  "python-docs",
+    "snapshot":  "3.14.11-20261210T162233817983Z",
+    "python_version":  "3.14.11",
+    "archive_sha256":  "d039477dbe68fe7c90f8a3300a98efbadcb62f30241d7965564b892f5a49339e",
+    "model":  "intfloat/multilingual-e5-small",
+    "revision":  "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "count":  595,
+    "dimension":  384,
+    "chunks_sha256":  "fd3214d01fa5495506dad274681312769b50376f1a84876ddb75fd6dbea95a3b",
+    "index_sha256":  "c34f12732639195bcdccb3c8810349d40b1071fff7e1f6860d2cb46777724512"
+}

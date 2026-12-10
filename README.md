@@ -39,7 +39,9 @@ Lệnh hỏi dùng [corpus có sẵn](labs/2026-12-03/embeddings/corpus.npz). Đ
 
 ## Tra cứu Python Docs bằng E5 và FAISS
 
-Phạm vi gồm `pathlib`, `os`, `shutil`, `tempfile`, `glob`, `io`, `csv` và `json`. Compose đồng bộ tài liệu tiếng Anh của phiên bản bảo trì Python 3.14 đang được công bố. Benchmark tuần 4 dùng snapshot cố định **Python 3.14.10**, ID `3.14.10-20261203T160505294906Z`, cùng snapshot đã dùng để soạn đáp án chuẩn. Xem [đánh giá cuối](docs/python-docs-week-4.md) và [ghi chú phát hành](CHANGELOG.md).
+Phạm vi gồm `pathlib`, `os`, `shutil`, `tempfile`, `glob`, `io`, `csv` và `json`. Compose đồng bộ tài liệu tiếng Anh của phiên bản bảo trì Python 3.14 đang được công bố. Benchmark tuần 4 dùng snapshot cố định **Python 3.14.10**, ID `3.14.10-20261203T160505294906Z`, cùng snapshot đã dùng để soạn đáp án chuẩn.
+
+Trên 40 câu giữ lại, dense trả lời đúng, đủ và có bằng chứng ở **3/24** câu có đáp án, hybrid đạt **5/24**. Hai cấu hình tìm đủ nguồn trong top 3 ở lần lượt **18/24** và **19/24** câu. Cấu hình phát hành dense top 3 đã được chọn từ dev tuần 2. [Đánh giá cuối](docs/python-docs-week-4.md) · [Ghi chú phát hành](CHANGELOG.md)
 
 ### Chạy API cục bộ bằng Docker Compose
 
@@ -54,6 +56,8 @@ docker compose -p rag-week4-rc config --quiet
 docker compose -p rag-week4-rc up -d --build
 docker compose -p rag-week4-rc logs --tail 100 ollama-init sync api
 ```
+
+Lượt nghiệm thu tuần 4 dùng clone riêng từ repo cục bộ và ghi revision trong [báo cáo nghiệm thu](docs/python-docs-week-4-qa.md). Clone từ GitHub lấy revision đã công bố trên `main`. Khi thẻ `v1.0.0` đã có trên GitHub, có thể chọn thẻ ngay lúc clone với `--branch v1.0.0`.
 
 `ollama-init` thoát mã 0 sau khi tải mô hình. `sync` tải và xác minh chỉ mục đầu tiên trong nền. Chạy lại lệnh xem log nếu `GET /health` còn trả HTTP 503. Khi mô hình và chỉ mục sẵn sàng, endpoint trả HTTP 200 với `ready`, `model`, `retriever` và `index_id`.
 
@@ -86,6 +90,8 @@ docker compose -p rag-week4-rc exec -T api cat "/data/indexes/$($health.index_id
     ConvertFrom-Json | Select-Object python_version,snapshot,archive_sha256
 ```
 
+Trong lượt nghiệm thu từ volume trống, Compose lập chỉ mục Python 3.14.11. Cả hai câu trả `answered` với cùng `index_id` như `/health` trước và sau khởi động lại. Câu Việt dẫn mục `Path.copy` và câu Anh dẫn mục `shutil.copy`, nơi tài liệu chỉ sang `copy2()`. [Phản hồi Việt](evaluation/qa/week4/compose/ask-before-dev-001.json) · [Phản hồi Anh](evaluation/qa/week4/compose/ask-before-dev-002.json) · [Metadata](evaluation/qa/week4/compose/index-metadata.json)
+
 API dùng cùng luồng trả lời với CLI, cấu hình dense top 3. Có thể bỏ `language` để tự chọn giữa `vi` và `en`. Ba trạng thái ở mục [Hỏi đáp Python Docs](#hỏi-đáp-python-docs) đều trả HTTP 200. HTTP 422 báo đầu vào sai, 503 báo index hoặc Ollama chưa sẵn sàng, 504 báo hết thời gian, và 502 báo lỗi trích dẫn hoặc phản hồi Ollama sai cấu trúc. Lỗi có trường `error` và `detail`.
 
 `RAG_API_PORT` đổi cổng host, mặc định là `8000`. Dùng `OLLAMA_MODEL` để chọn mô hình theo tên đầy đủ gồm tag, `RAG_MAX_QUESTION_LENGTH` để đổi giới hạn 2.000 ký tự hoặc `RAG_REQUEST_TIMEOUT` để đổi ngân sách 180 giây. Trong Compose, API gọi `http://ollama:11434` qua mạng nội bộ.
@@ -103,9 +109,10 @@ docker compose -p rag-week4-rc logs --tail 100 sync api ollama-init
 
 `sync` in `status`, `index_id` và `new_embeddings`. Lần kiểm tra tài liệu không đổi ghi `unchanged`, giữ nguyên `index_id` và ghi `new_embeddings: 0`. Tiến trình định kỳ kiểm tra sau mỗi 7 ngày kể từ lần kiểm tra thành công và chạy bù một lần nếu đã quá hạn. Nếu một lượt khác giữ khóa, lệnh tay báo `busy`. Lỗi đồng bộ giữ phiên bản đang phục vụ. API tự nhận bản đã công bố ở lượt tiếp theo. Xem [nghiệm thu tuần 4](docs/python-docs-week-4-qa.md) để đối chiếu lệnh và kết quả từ clone sạch.
 
-Nếu đã có cặp index và manifest của tuần 1, có thể nhập chúng trước lần khởi động đầu tiên của một project Compose mới. API tải mô hình E5 ở lần nạp chỉ mục đầu tiên nếu cache còn trống.
+Nếu đã có cặp index và manifest của tuần 1, có thể nhập chúng trước lần khởi động đầu tiên của một project Compose mới. Ví dụ dành cổng `18085` cho project nhập dữ liệu. API tải mô hình E5 ở lần nạp chỉ mục đầu tiên nếu cache còn trống.
 
 ```powershell
+$env:RAG_API_PORT = '18085'
 docker compose -p rag-week4-seed build sync
 $seed = (Resolve-Path 'data/python-docs').Path
 docker compose -p rag-week4-seed run --rm --no-deps --volume "${seed}:/seed:ro" sync rag-project sync --seed-index /seed/indexes/week1-audit --seed-manifest /seed/snapshots/3.14.10-20261203T160505294906Z/manifest.json
@@ -117,7 +124,7 @@ docker compose -p rag-week4-seed up -d --build
 Chạy các lệnh PowerShell sau từ thư mục gốc. Dùng Python 3.11 trở lên. Tạo `.venv` nếu clone chưa có môi trường ảo, rồi cài gói và tải snapshot HTML tiếng Anh của Python 3.14. Lệnh tải in đường dẫn manifest và kiểm tra đủ tám module trước khi lưu.
 
 ```powershell
-py -3.13 -m venv .venv
+py -3 -m venv .venv
 .\.venv\Scripts\python -m pip install -e ".[retrieval]"
 $manifest = .\.venv\Scripts\rag-project snapshot
 $manifest
