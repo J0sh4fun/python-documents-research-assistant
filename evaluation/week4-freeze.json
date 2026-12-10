@@ -1,0 +1,74 @@
+{
+  "source_revision": "e64eaa9cf87e4590b383e1b349d2ff678d86d624",
+  "source_branch_at_freeze": "main",
+  "release_retriever": "dense",
+  "selection_evidence": "docs/python-docs-week-2.md",
+  "questions": {
+    "path": "evaluation/test.jsonl",
+    "sha256": "bf343e16101e3b96adbb5b52fbaff7d9494760a913590c1046b032515b3d8eb0"
+  },
+  "snapshot": {
+    "python_version": "3.14.10",
+    "id": "3.14.10-20261203T160505294906Z",
+    "directory": "data/python-docs/snapshots/3.14.10-20261203T160505294906Z",
+    "archive_sha256": "9dc1b0a1fd22a6cb3a8434d9af94d249f88126a722666d247f5b8baf7738793e",
+    "manifest_sha256": "dd7054fc3ae361a8f84b9fa45ce35ad61aed69992c4d2b326d6613425acea2d2",
+    "modules": ["pathlib", "os", "shutil", "tempfile", "glob", "io", "csv", "json"]
+  },
+  "index": {
+    "directory": "data/python-docs/indexes/week1-audit",
+    "type": "IndexFlatIP",
+    "count": 595,
+    "dimension": 384,
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "sha256": {
+      "chunks.jsonl": "baf0c7786207c338d99202bdace272be45afa0f9e54c48747fef3122bfe59b6d",
+      "index.faiss": "44f5f29b24b3251d663e2e59d4af4e09b182184515a1e928fdd3210e88a29c5b",
+      "items.jsonl": "a3b316876e5e6456eb6ccf2f0128897b77a5fe97bb25cc48b519ad6b0e59aa2f",
+      "metadata.json": "0dbb8006394c7712cdebbeca5391823ed241ccb27710019286d33bdda5065a1f"
+    }
+  },
+  "git_blobs": {
+    "src/rag_project/answer.py": "8bb94b33bbb8894f410812c25c403621db4f502c",
+    "src/rag_project/ask.py": "391c339e331f26d115d19ebab25a280a21e59dd5",
+    "src/rag_project/retrieval.py": "6ac4c56065e5c5a2a036f2241a497648b27690a4",
+    "evaluation/evaluate.py": "f68f8dd9a8e2185160452b81bc9228dbd1a0a868"
+  },
+  "worktree_sha256": {
+    "src/rag_project/answer.py": "1c8f015fea2bd76e21b8135174daccbd1130a6056b44fb08d47d3cc45fe11d23",
+    "src/rag_project/ask.py": "e7535f14dc2efda54b051ecffafee299daf9b85401de385a428e1e157012af06",
+    "src/rag_project/retrieval.py": "53ea0e9031b0099424abac36a6950563dddaaec543af0135b1e6159558b86e68",
+    "evaluation/evaluate.py": "18f0cfbef07a10faaea9e5d2d1fd8ed1b3c403b8014961f7de4ff2f9bfeedc20"
+  },
+  "ollama": {
+    "endpoint": "http://127.0.0.1:11434",
+    "server_version": "0.40.21",
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "timeout_s": 180,
+    "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 768},
+    "step_token_limits": {"plan": 256, "draft": 448, "verify": 192, "rewrite": 160},
+    "strict_evidence": false
+  },
+  "runs": {
+    "order": ["dense", "hybrid"],
+    "question_order": "file order",
+    "top_k": 3,
+    "rerank": false,
+    "hybrid_candidates_per_branch": 30,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "warmup": "Each evaluator process loads the same index, encodes query: warmup, and sends the same empty /api/generate prompt with locked options before timing questions.",
+    "environment": {"PYTHONUTF8": "1", "PYTHONHASHSEED": "0", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "HF_HUB_OFFLINE": "1"},
+    "direct_api_cost_usd": 0
+  },
+  "host": {
+    "os": "Windows 11 build 26300 amd64",
+    "python": "3.13.5",
+    "sentence_transformers": "5.7.0",
+    "faiss_cpu": "1.16.0",
+    "torch": "2.15.0"
+  }
+}
