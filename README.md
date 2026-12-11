@@ -1,41 +1,6 @@
-# Trợ lý tra cứu tài liệu bằng RAG
+# Trợ lý tra cứu Python Docs Việt–Anh
 
-**Python Docs Việt–Anh** trả lời câu hỏi về tám module thư viện chuẩn bằng tài liệu tiếng Anh và trích dẫn đến từng mục. Bắt đầu với [Docker Compose](#chạy-api-cục-bộ-bằng-docker-compose) hoặc xem [kịch bản demo Python Docs](docs/python-docs-demo.md).
-
-**Tra cứu tài liệu đào tạo tiếng Việt** dùng CLI để trả lời dựa trên hai PDF về đào tạo đại học. Mỗi câu trả lời có trích đoạn, tên PDF, điều, khoản và trang để người đọc kiểm chứng.
-
-Ví dụ, với câu hỏi **“Sinh viên đăng ký lớp môn học căn cứ vào đâu?”**, trợ lý tìm được hai căn cứ: danh sách môn học được mở và điều kiện đăng ký của từng môn. Có thể đối chiếu cả hai ngay tại Điều 8, khoản 2, trang 9 của [Quy chế đào tạo Trường Đại học Thái Bình Dương](labs/2026-12-03/embeddings/pdf/quy-che-tbd.pdf).
-
-## Hỏi tài liệu đào tạo bằng CLI
-
-Mở PowerShell tại thư mục gốc của repo. Môi trường đã dùng để chạy dự án là Windows, Python 3.13 và Ollama. Mở Ollama để API cục bộ lắng nghe ở `127.0.0.1:11434`. Lần cài đặt đầu cần mạng để tải thư viện Python, mô hình embedding và mô hình trả lời.
-
-Nếu chưa có môi trường ảo, tạo bằng `py -3.13 -m venv .venv`. Sau đó chạy:
-
-```powershell
-.\.venv\Scripts\python -m pip install -r labs/2026-12-03/retrieval/requirements.txt
-ollama pull qwen2.5:3b
-.\.venv\Scripts\python labs/2026-12-03/retrieval/ask.py "Sinh viên đăng ký lớp môn học căn cứ vào đâu?"
-```
-
-Lệnh hỏi dùng [corpus có sẵn](labs/2026-12-03/embeddings/corpus.npz). Đầu ra hiển thị ba đoạn gần nhất trước, rồi đến câu trả lời và phần trích dẫn. Các nhãn `S1`, `S2`, `S3` tương ứng với thứ hạng trong lần hỏi đó. Mỗi lần chạy là một câu hỏi độc lập.
-
-## Dữ liệu và cách truy xuất
-
-| PDF nguồn | Phần đã đưa vào corpus |
-|---|---|
-| [Thông tư 17/2021/TT-BGDĐT](labs/2026-12-03/embeddings/pdf/chuan-ctdt-17-2021.pdf) | Điều 4–7 về mục tiêu, chuẩn đầu ra, chuẩn đầu vào và khối lượng học tập |
-| [Quy chế đào tạo Trường Đại học Thái Bình Dương](labs/2026-12-03/embeddings/pdf/quy-che-tbd.pdf) | Điều 3, 7, 8 về chương trình, thời gian học, kế hoạch giảng dạy và đăng ký môn học |
-
-1. **Chuẩn bị tài liệu.** pypdf đọc hai bản PDF năm 2021. Mỗi khoản tạo thành một đoạn và giữ cả trang đầu lẫn trang cuối. Mô hình `intfloat/multilingual-e5-small` mã hóa 29 đoạn thành các vector 384 chiều.
-2. **Tìm bằng chứng.** Khi nhận câu hỏi, CLI mã hóa câu hỏi bằng cùng mô hình và dựng chỉ mục FAISS trong bộ nhớ. Chỉ mục lấy ba đoạn có độ tương đồng cosine cao nhất.
-3. **Trả lời.** Ollama chạy `qwen2.5:3b` trên máy. Với mỗi ý trả lời, chương trình kiểm tra mã nguồn thuộc ba đoạn đã gửi và lời trích khớp với văn bản, rồi lấy vị trí trang từ corpus. Người đọc có thể dùng trích dẫn để kiểm tra ý nghĩa của câu trả lời.
-
-Để tạo lại corpus từ PDF, chạy:
-
-```powershell
-.\.venv\Scripts\python labs/2026-12-03/embeddings/build.py
-```
+Hỏi bằng tiếng Việt hoặc tiếng Anh về tám module thư viện chuẩn Python 3.14. Trợ lý trả lời cùng ngôn ngữ và dẫn đến mục tương ứng trong tài liệu tiếng Anh. Chạy qua CLI hoặc FastAPI, với đồng bộ tài liệu định kỳ khi dùng Docker Compose. [Chạy API](#chạy-api-cục-bộ-bằng-docker-compose) · [Demo](docs/python-docs-demo.md)
 
 ## Tra cứu Python Docs bằng E5 và FAISS
 
@@ -171,32 +136,3 @@ Chương trình đánh giá cần kiểm tra mã thoát trước khi đọc `sta
 `search` và `ask` mặc định dùng `--retriever dense` với thứ hạng E5 + FAISS của tuần 1. Dùng `--retriever hybrid` để hợp nhất 30 ứng viên dense và tối đa 30 ứng viên BM25 bằng RRF, rồi lấy ba đoạn đầu. Khi BM25 không có kết quả, hybrid dùng thứ hạng dense. Cờ `--show-ranks` ghi ID đoạn, hạng và điểm của từng nhánh vào stderr. [Tham số và kết quả A/B](docs/python-docs-hybrid.md)
 
 `--rerank` là tùy chọn riêng của dense trên cả hai lệnh. Nó xếp hạng lại tối đa 50 ứng viên theo định nghĩa API rồi giữ ba đoạn có URL và anchor khác nhau. Chạy `python evaluation/evaluate_retrieval.py $index` để so sánh độ phủ nguồn trên dev của dense và biến thể `--rerank`. Dùng `HF_HUB_OFFLINE=1` trong môi trường của tiến trình khi chạy đánh giá hoàn toàn ngoại tuyến.
-
-## Đánh giá tra cứu tài liệu đào tạo
-
-Bộ thử phát triển có 6 câu có đáp án, 2 câu ngoài phạm vi và 2 câu mơ hồ. Trong lượt chạy đã ghi nhận, cả 6 câu có đáp án đều tìm đúng đoạn ở hạng đầu và dẫn đúng trang. Sau khi bổ sung hai quy tắc hỏi lại về bậc đào tạo và phạm vi tín chỉ, kết quả tăng từ **8/10 lên 10/10 trên cùng bộ câu hỏi**. Những chủ đề hoặc cách diễn đạt khác cần được đánh giá riêng. [Bảng kết quả từng câu](docs/evaluation-report.md)
-
-Chạy lại bộ thử bằng lệnh dưới đây. Script ghi ba mã đoạn truy xuất, phản hồi và trích dẫn vào tệp do `--output` chỉ định. Mỗi lần chạy sẽ ghi đè tệp đích. Để chấm, so kết quả với [câu hỏi, đáp án và trang nguồn](labs/2026-12-03/evaluation/cases.json).
-
-```powershell
-.\.venv\Scripts\python labs/2026-12-03/evaluation/evaluate.py --output docs/local-results.json
-```
-
-Hai lượt chạy dùng trong báo cáo được lưu tại [evaluation-baseline.json](docs/evaluation-baseline.json) và [evaluation-results.json](docs/evaluation-results.json).
-
-## Demo tra cứu tài liệu đào tạo
-
-- **Đúng nguồn:** chạy câu hỏi đăng ký môn học ở trên, mở PDF trang 9 và đối chiếu câu trả lời với khoản 2.
-- **Thiếu thông tin:** thay câu hỏi bằng “Lệ phí cấp lại thẻ sinh viên là bao nhiêu đồng?”. Quan sát ba đoạn truy xuất và thông báo thiếu căn cứ để trả lời.
-- **Cần làm rõ:** thử “Điều kiện đầu vào là gì?”. Sau khi trợ lý hỏi lại về bậc học, chạy một câu đầy đủ như “Theo Thông tư 17, chuẩn đầu vào đại học yêu cầu tốt nghiệp trình độ nào?”.
-
-## Tổ chức mã nguồn
-
-Các bài thực hành nằm trong `labs/YYYY-MM-DD/<chủ-đề>/`. Báo cáo và kết quả chạy nằm trong `docs/`.
-
-| Thư mục | Điểm bắt đầu |
-|---|---|
-| `llm/` | [Bài gọi Ollama với một đoạn nguồn cố định](labs/2026-12-03/llm/README.md) |
-| `embeddings/` | [Hướng dẫn đọc PDF và tạo corpus](labs/2026-12-03/embeddings/README.md) |
-| `retrieval/` | [Hướng dẫn chạy trợ lý với FAISS và Ollama](labs/2026-12-03/retrieval/README.md) |
-| `evaluation/` | [Chương trình chạy bộ câu thử qua cùng luồng truy xuất và trả lời](labs/2026-12-03/evaluation/evaluate.py) |

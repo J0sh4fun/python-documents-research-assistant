@@ -4,8 +4,6 @@
 __pycache__/
 *.pyc
 
-# Local evaluation output and temporary corpus build
-/docs/local-results.json
-corpus.tmp.npz
+# Local project data and build metadata
 /data/
 /src/*.egg-info/

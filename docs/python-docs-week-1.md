@@ -57,6 +57,6 @@ Hạng 1 ở cả hai lần có bằng chứng về `preserve_metadata` và th�
 
 ## Hồi quy PDF và giới hạn kiểm tra
 
-CLI cũ `labs/2026-12-03/retrieval/ask.py` chạy với corpus mặc định `embeddings/corpus.npz` và câu “Sinh viên đăng ký lớp môn học căn cứ vào đâu?”. Nó trả về ba đoạn, hạng đầu là `quy-che-tbd-d8-k2` (0.897). Ollama trả lời gồm danh sách môn học được mở và điều kiện đăng ký, kèm trích dẫn S1 tại Điều 8, khoản 2, trang 9. Lần đầu môi trường cô lập chặn kết nối tới Ollama. Chạy lại với quyền truy cập dịch vụ cục bộ đã hoàn tất cả truy xuất lẫn trả lời.
+Ở mốc tuần 1, CLI của MVP tra cứu PDF được chạy với corpus mặc định và câu “Sinh viên đăng ký lớp môn học căn cứ vào đâu?”. Nó trả về ba đoạn, hạng đầu là `quy-che-tbd-d8-k2` (0.897). Ollama trả lời gồm danh sách môn học được mở và điều kiện đăng ký, kèm trích dẫn S1 tại Điều 8, khoản 2, trang 9. Lần đầu môi trường cô lập chặn kết nối tới Ollama. Chạy lại với quyền truy cập dịch vụ cục bộ đã hoàn tất cả truy xuất lẫn trả lời.
 
 Kiểm tra ngữ nghĩa thủ công bao phủ tám mẫu sau sửa. Các mục còn lại đã qua kiểm tra cấu trúc và đối chiếu đoạn tự động, chưa được chấm nội dung từng mục. URL đã được đối chiếu với HTML lưu trong ZIP để tái lập ngoại tuyến, chưa kiểm tra HTTP từng URL trên website hiện hành. Hai truy vấn Python Docs và một câu PDF là các phép thử đầu cuối cụ thể. Tuần này chưa đo chất lượng truy xuất trên bộ câu hỏi độc lập, chưa chạy lại toàn bộ đánh giá PDF và chưa thử cài trên máy sạch không có model trong cache.

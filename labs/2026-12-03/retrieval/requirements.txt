@@ -1,3 +1,0 @@
--r ../embeddings/requirements.txt
-faiss-cpu>=1.10,<2
-pydantic>=2,<3
