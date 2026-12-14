@@ -28,6 +28,7 @@ from .retrieval import RetrievalSession
 
 
 STATE_DIR = Path(os.environ.get("RAG_STATE_DIR", "data/python-docs"))
+STRICT_EVIDENCE = os.environ.get("RAG_STRICT_EVIDENCE") == "1"
 MAX_QUESTION_LENGTH = int(os.environ.get("RAG_MAX_QUESTION_LENGTH", "2000"))
 REQUEST_TIMEOUT = float(os.environ.get("RAG_REQUEST_TIMEOUT", "180"))
 if MAX_QUESTION_LENGTH < 1 or not isfinite(REQUEST_TIMEOUT) or REQUEST_TIMEOUT <= 0:
@@ -173,7 +174,8 @@ def run_ask(body, deadline):
     index_id, session = sessions.resolve()
     transport = OllamaTransport(deadline)
     transport.require_model()
-    result = ask_question(session, body.question, body.language, ollama_transport=transport)
+    result = ask_question(session, body.question, body.language, strict_evidence=STRICT_EVIDENCE,
+                          ollama_transport=transport)
     return {**result, "index_id": index_id}
 
 
